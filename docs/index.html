@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hermes: copy Hugging Face models to your Google Drive, free</title>
+<meta name="description" content="Hermes copies big open-weight AI models from Hugging Face straight into your Google Drive on a free Google Cloud VM. Plan the TB, days and Drive plan.">
+<link rel="canonical" href="https://hermes.solarityai.com/">
+<meta name="theme-color" content="#0E1B2C">
+<meta property="og:title" content="Hermes: copy Hugging Face models to your Google Drive, free">
+<meta property="og:description" content="Copy 9.5 TB of open AI models into your own Google Drive. Free, nothing stored on your PC, 20 models in 14 days. Plan your archive first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hermes.solarityai.com/">
+<meta property="og:site_name" content="Hermes">
+<meta property="og:image" content="https://hermes.solarityai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hermes: copy 9.5 TB of AI models to your Google Drive. A diagram shows Hugging Face, a free VM and a Google Drive capacity map.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hermes: copy Hugging Face models to your Google Drive, free">
+<meta name="twitter:description" content="Copy 9.5 TB of open AI models into your own Google Drive. Free, nothing stored on your PC, 20 models in 14 days.">
+<meta name="twitter:image" content="https://hermes.solarityai.com/og.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1B2C'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='13' y='5' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='21' y='5' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='5' y='13' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='21' y='13' width='6' height='6' fill='%23F7F9FB'/%3E%3Crect x='5' y='21' width='6' height='6' fill='%23F7F9FB'/%3E%3Crect x='13' y='21' width='6' height='6' fill='%2344536A'/%3E%3Crect x='21' y='21' width='6' height='6' fill='%2344536A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hermes",
+  "description": "Copies big open-weight AI models from Hugging Face straight into your own Google Drive, on a free Google Cloud VM.",
+  "url": "https://hermes.solarityai.com/",
+  "image": "https://hermes.solarityai.com/og.png",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Organization", "name": "Solarity AI LLC", "url": "https://solarityai.com"},
+  "sameAs": "https://github.com/Solarity-AI/hermes-huggingface-to-google-drive",
+  "license": "https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/LICENSE"
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol>
+  </defs>
+</svg>
+
+<header class="band">
+  <div class="wrap top">
+    <a class="mark" href="#top"><b>Hermes</b><span>by Solarity AI</span></a>
+    <nav class="nav" aria-label="Page">
+      <a href="#planner">Planner</a>
+      <a href="#setup">Setup</a>
+      <a href="#cost">Cost</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh" href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive" rel="noopener">GitHub <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="wrap hero" aria-labelledby="h-hero">
+    <div class="hero-copy">
+      <h1 id="h-hero">Copy Hugging Face models straight into your Google Drive.</h1>
+      <p class="lede">Hermes runs on a free Google Cloud VM and streams every file to your own Drive. Nothing is stored on your PC.</p>
+      <ul class="card facts">
+        <li><b>20 models</b><span>curated, 9,504.7 GB in total</span></li>
+        <li><b>730 GB a day</b><span>what Drive accepts, so about 14 days</span></li>
+        <li><b>$0</b><span>on the Google Cloud Free Trial</span></li>
+        <li><b>0 GB</b><span>of your PC's disk used</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="#planner">Plan my archive <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive" rel="noopener">View on GitHub <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+
+    <div class="flow" role="img" aria-label="Flow diagram: 20 models on Hugging Face stream through a small free Google Cloud VM into your Google Drive, up to 730 GB a day. Your PC is only used for the one-time setup.">
+      <div class="node node-hf">
+        <span class="tab tab-hf">Hugging Face</span>
+        <p class="node-t">20 models</p>
+        <p class="node-s">9,504.7 GB, 1 bar per model</p>
+        <div class="bars" id="hero-bars" aria-hidden="true"></div>
+      </div>
+      <div class="wire"><span class="wire-l">streamed, no disk</span><i class="wire-line"></i></div>
+      <div class="node node-vm">
+        <span class="tab tab-vm">Free VM</span>
+        <p class="node-t">e2-micro</p>
+        <p class="node-s">rclone, runs every hour</p>
+      </div>
+      <div class="wire"><span class="wire-l">up to 730 GB a day</span><i class="wire-line"></i></div>
+      <div class="node node-drive">
+        <span class="tab tab-drive">Your Google Drive</span>
+        <p class="node-t mono">HF Model Archive/</p>
+        <p class="node-s">95 of 100 blocks on a 10 TB plan. 1 block = 100 GB</p>
+        <div class="mini" id="hero-mini" aria-hidden="true"></div>
+      </div>
+      <div class="pc"><b>Your PC</b>one-time setup, about 20 min</div>
+    </div>
+  </section>
+
+  <!-- 2. How it works -->
+  <section class="wrap" id="how" aria-labelledby="h-how">
+    <div class="sec">
+      <div class="sec-h">
+        <h2 id="h-how">How it works</h2>
+        <p>Hugging Face to a free VM to your Drive, in 3 facts and 1 replay.</p>
+      </div>
+      <div class="sec-b wide">
+        <div class="card quiet how">
+          <ol class="rail">
+            <li>
+              <span class="leg">Hugging Face <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg> VM</span>
+              <h3>Streamed, never stored</h3>
+              <p>rclone reads each file over HTTPS and uploads it to Drive in 64 MB chunks. Nothing is written to the VM's disk or to your PC.</p>
+            </li>
+            <li>
+              <span class="leg">VM <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg> Drive</span>
+              <h3>Resumes every hour</h3>
+              <p>Drive accepts 750 GB of uploads per account per day. Hermes stops at 730 GB and an hourly timer picks the copy up again.</p>
+              <div class="budget" role="img" aria-label="Daily budget bar: 730 of Drive's 750 GB used, 20 GB left free.">
+                <div class="budget-bar"><i></i><u></u></div>
+                <p>730 GB copied, 20 GB left free</p>
+              </div>
+            </li>
+            <li>
+              <span class="leg">On your Drive</span>
+              <h3>Verified by SHA-256</h3>
+              <p>After a model finishes, every large file's hash on Drive is checked against the one Hugging Face publishes. A mismatched file is deleted and copied again.</p>
+            </li>
+          </ol>
+          <figure class="demo">
+            <img src="demo.gif" alt="Replay of the deploy script's real output, then STATUS.md 50 minutes later" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>The deploy script's real output, then the progress file on Drive 50 minutes later.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Archive planner -->
+  <section class="wrap" id="planner" aria-labelledby="h-plan">
+    <div class="planner">
+      <div class="planner-h">
+        <h2 id="h-plan">Plan your archive</h2>
+        <p>Tick the models you want. Each block on the map is 100 GB of your Drive, and each row is 1 TB.</p>
+        <p>Sizes, likes and licenses were measured on Hugging Face. <span id="updated">Model data is loading</span>.</p>
+      </div>
+
+      <div class="pgrid">
+        <div class="left">
+          <div class="card totals" id="totals">
+            <div id="totals-body" aria-live="polite"></div>
+            <div class="t-act">
+              <button class="btn btn-primary" id="dl" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> Download queue.json</button>
+              <p class="t-note" id="totals-note"></p>
+            </div>
+            <div id="totals-done" role="status"></div>
+          </div>
+
+          <div class="card quiet mapcard">
+            <div class="stage">
+              <div class="boardwrap">
+                <div class="axis" aria-hidden="true"><span>TB</span><span>100 GB per block</span></div>
+                <div class="board" id="board" role="img" aria-label="Drive capacity map"></div>
+              </div>
+              <ul class="key" aria-label="Map key">
+                <li><i class="k-fill"></i><span>A model's blocks. Neighbours alternate tone</span></li>
+                <li><i class="k-head"></i><span>5% headroom kept free</span></li>
+                <li><i></i><span>Free space on the plan</span></li>
+                <li><i class="k-ghost"></i><span>Space a bigger plan adds</span></li>
+              </ul>
+            </div>
+            <p class="readout" id="readout" aria-live="polite">Point at or tap a block to see which model it holds.</p>
+          </div>
+        </div>
+
+        <div class="listcol">
+          <div class="card quiet listcard">
+            <div class="tools">
+              <label class="field"><span class="lbl">Search models</span>
+                <span class="inp"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Kimi, GLM, HauhauCS" autocomplete="off" spellcheck="false"></span>
+              </label>
+              <div>
+                <span class="lbl" id="g-l">Group</span>
+                <div class="seg" role="group" aria-labelledby="g-l" id="seg">
+                  <button type="button" data-g="all" aria-pressed="true">All</button>
+                  <button type="button" data-g="frontier" aria-pressed="false">Frontier</button>
+                  <button type="button" data-g="uncensored" aria-pressed="false">Uncensored</button>
+                </div>
+              </div>
+              <label class="field"><span class="lbl">Sort by</span>
+                <select id="sort">
+                  <option value="size">Size, largest first</option>
+                  <option value="likes">Likes, most first</option>
+                  <option value="name">Name, A to Z</option>
+                </select>
+              </label>
+            </div>
+            <div class="countbar">
+              <p id="count" aria-live="polite"></p>
+              <button class="btn-text" id="clear" type="button">Clear selection</button>
+            </div>
+            <div id="list"></div>
+            <noscript><p class="notice">The planner needs JavaScript. The full list of 20 models is in <a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/queue.json" rel="noopener">queue.json on GitHub</a>.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lower">
+    <div class="col">
+      <!-- 4. Setup -->
+      <section class="sec" id="setup" aria-labelledby="h-setup">
+        <div class="sec-h">
+          <h2 id="h-setup">Set up in 4 steps</h2>
+          <p>About 20 min. You need a Google account with enough Drive space, and a Windows, macOS or Linux PC for the one-time setup.</p>
+        </div>
+        <div class="sec-b steps">
+          <details class="step" id="step-1" open>
+            <summary><b>1</b><span>Install 2 tools on your PC</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="step-b">
+              <div><p class="os">Windows, then open a new PowerShell</p>
+                <div class="cmd"><pre><code>winget install Rclone.Rclone
+winget install Google.CloudSDK</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+              <div><p class="os">macOS</p>
+                <div class="cmd"><pre><code>brew install rclone google-cloud-sdk</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+              <div><p class="os">Linux, then install the Google Cloud CLI</p>
+                <div class="cmd"><pre><code>curl https://rclone.org/install.sh | sudo bash</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+                <a class="rowlink" href="https://cloud.google.com/sdk/docs/install" rel="noopener">cloud.google.com/sdk/docs/install <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+              <div><p class="os">Then sign in and clone the repo</p>
+                <div class="cmd"><pre><code>gcloud auth login
+git clone https://github.com/Solarity-AI/hermes-huggingface-to-google-drive.git
+cd hermes-huggingface-to-google-drive</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+            </div>
+          </details>
+
+          <details class="step" id="step-2">
+            <summary><b>2</b><span>Create a Google Cloud project and your own sign-in app</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="step-b">
+              <p>rclone's built-in sign-in app is shared by every rclone user, and Google often blocks it with <code>Error 403: rate_limit_exceeded</code>. Your own app is free and takes 3 minutes.</p>
+              <ol>
+                <li>Create a project. Name it <code>hermes-hf-to-drive</code> and note its Project ID.
+                  <a class="rowlink" href="https://console.cloud.google.com/projectcreate" rel="noopener">console.cloud.google.com/projectcreate <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+                <li>Start the free trial. It needs a card but never charges it unless you click Activate to upgrade.
+                  <a class="rowlink" href="https://console.cloud.google.com/freetrial" rel="noopener">console.cloud.google.com/freetrial <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+                <li>Open <code>https://console.cloud.google.com/auth/overview?project=&lt;PROJECT_ID&gt;</code> and click Get Started:
+                  <ul>
+                    <li>App name: <code>Hermes HF to Drive</code></li>
+                    <li>User support email: your Gmail</li>
+                    <li>Audience: External (the only choice for personal Gmail)</li>
+                    <li>Contact email: your Gmail</li>
+                    <li>Tick "I agree to the Google API Services: User Data Policy", then Continue and Create</li>
+                  </ul>
+                </li>
+                <li>Open <code>https://console.cloud.google.com/auth/audience?project=&lt;PROJECT_ID&gt;</code>. Under Test users, click Add users, add your Gmail and click Save.</li>
+                <li>Open <code>https://console.cloud.google.com/auth/clients/create?project=&lt;PROJECT_ID&gt;</code>. Set Application type to Desktop app and Name to <code>Hermes rclone</code>, click Create, then Download JSON. The file lands in Downloads as <code>client_secret_….json</code>.</li>
+                <li>Turn on the Drive API at <code>https://console.cloud.google.com/apis/library/drive.googleapis.com?project=&lt;PROJECT_ID&gt;</code> by clicking Enable.</li>
+              </ol>
+              <p class="callout">In Testing mode, Google ends the Drive sign-in after 7 days. Rerun steps 3 and 4 once a week, or click Publish app on the Audience page if your account allows it.</p>
+            </div>
+          </details>
+
+          <details class="step" id="step-3">
+            <summary><b>3</b><span>Connect your Drive</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="step-b">
+              <p>The script finds the newest Desktop client file in Downloads. A browser opens: pick the Google account that should receive the models, click Continue on the "Google hasn't verified this app" page (it's your own app), then Allow.</p>
+              <div><p class="os">Windows</p>
+                <div class="cmd"><pre><code>powershell -ExecutionPolicy Bypass -File setup\connect-drive.ps1</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+              <div><p class="os">macOS / Linux</p>
+                <div class="cmd"><pre><code>bash setup/connect-drive.sh</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+              <p>It prints <code>✅ Drive connected</code> and your Drive's total and free space.</p>
+            </div>
+          </details>
+
+          <details class="step" id="step-4">
+            <summary><b>4</b><span>Deploy and start copying</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="step-b">
+              <p>Using your own pick? Put the <code>queue.json</code> you downloaded from the planner into the repo folder first, in place of the one that is there.</p>
+              <div><p class="os">Windows</p>
+                <div class="cmd"><pre><code>powershell -ExecutionPolicy Bypass -File setup\deploy-gcp.ps1 -Project &lt;PROJECT_ID&gt;</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+              <div><p class="os">macOS / Linux</p>
+                <div class="cmd"><pre><code>bash setup/deploy-gcp.sh &lt;PROJECT_ID&gt;</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+              <p>This creates the free VM <code>hermes-hf-to-drive</code> (e2-micro, us-central1-a), copies the files and your Drive key to it, runs a dry run, and starts the hourly timer. It ends with <code>✅ Copying started</code>.</p>
+              <div><p class="os">Check progress any time</p>
+                <div class="cmd"><pre><code>rclone cat "gdrive:HF Model Archive/STATUS.md"</code></pre><button class="copy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <!-- 5. Cost -->
+      <section class="sec" id="cost" aria-labelledby="h-cost">
+        <div class="sec-h">
+          <h2 id="h-cost">What it costs</h2>
+          <p>$0 on the Google Cloud Free Trial.</p>
+        </div>
+        <div class="sec-b">
+          <div class="card cost">
+            <table>
+              <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+              <tbody>
+                <tr><td>e2-micro VM + 30 GB standard disk in us-west1, us-central1 or us-east1</td><td class="price">Free tier: $0</td></tr>
+                <tr><td>Download from Hugging Face (ingress)</td><td class="price">$0</td></tr>
+                <tr><td>Upload from the VM to Google Drive</td><td class="price">$0 (traffic to Google services)</td></tr>
+                <tr><td>The VM's external IPv4 address</td><td class="price">$0.005 per hour (about $3.60 a month), paid by the Free Trial credit</td></tr>
+              </tbody>
+            </table>
+            <p class="prose">The Free Trial lasts 90 days with $300 of credit and ends on its own; nothing is charged unless you click Activate. All 20 models finish in about 14 days.</p>
+            <p class="prose">Google Drive storage is separate: you need a Drive plan big enough for what you pick. The planner shows which one.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FAQ -->
+      <section class="sec" id="faq" aria-labelledby="h-faq">
+        <div class="sec-h">
+          <h2 id="h-faq">Questions</h2>
+        </div>
+        <div class="sec-b">
+          <div class="card faq">
+            <details>
+              <summary>Is it safe? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans"><p>Hermes asks Google for the <code>drive.file</code> scope only, so it sees just the files it created, never the rest of your Drive. You sign in through your own Google sign-in app, and every line of the code is open on GitHub under the MIT license.</p></div>
+            </details>
+            <details>
+              <summary>Does it use my PC's disk? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans"><p>No, 0 GB. Files stream from Hugging Face to Drive through the VM, and nothing is written to the VM's disk either. Your PC is only needed for the one-time setup.</p></div>
+            </details>
+            <details>
+              <summary>What does "uncensored" mean? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans"><p>The uncensored group holds community fine-tunes with their refusal behavior removed ("abliterated" or "heretic"). They are off until you open the group and tick them. Use them responsibly and follow each model's license.</p></div>
+            </details>
+            <details>
+              <summary>What if my Drive is smaller? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans"><p>Check your free Drive space first: setup step 3 prints it. Then untick models in the <a href="#planner">planner</a> until the plan fits, download <code>queue.json</code> and put it in the repo folder before step 4. All 20 models need about 9.5 TB, which takes a 10 TB or larger Google One plan.</p></div>
+            </details>
+            <details>
+              <summary>Can it copy gated models? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans"><p>Yes. Accept the terms on the model's Hugging Face page, then put a <a href="https://huggingface.co/settings/tokens" rel="noopener">read token</a> in <code>~/mirror/hf-token.txt</code> on the VM.</p></div>
+            </details>
+            <details>
+              <summary>Can I run it on my own hardware? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans"><p>Yes. Run step 3 with <code>connect-drive.sh</code> on any always-on Linux machine, then run <code>bash install.sh</code> there. Your home upload speed then sets the pace instead of Drive's daily limit.</p></div>
+            </details>
+            <details>
+              <summary>What if I see an error? <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="ans">
+                <table>
+                  <thead><tr><th scope="col">Message</th><th scope="col">Fix</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>Error 403: rate_limit_exceeded</code> while signing in</td><td>You used rclone's shared app: do setup step 2, then step 3 again</td></tr>
+                    <tr><td><code>access_denied</code> while signing in</td><td>Add your Gmail as a test user (step 2, item 4)</td></tr>
+                    <tr><td><code>No code returned by remote server</code></td><td>You clicked Back to safety: run step 3 again and click Continue</td></tr>
+                    <tr><td><code>STATUS.md</code> says "Daily Drive limit reached"</td><td>Normal: it resumes on its own within 24 h</td></tr>
+                    <tr><td>Copying stopped after about 7 days</td><td>The Testing-mode sign-in expired: rerun steps 3 and 4</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- 7. Footer -->
+<footer>
+  <div class="wrap foot">
+    <div class="foot-l">
+      <span>By Solarity AI</span>
+      <a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/LICENSE" rel="noopener">Solarity AI Use License</a>
+      <a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive" rel="noopener">Hermes on GitHub</a>
+      <a href="https://github.com/Solarity-AI" rel="noopener">Solarity AI on GitHub</a>
+    </div>
+    <p>Hugging Face and Google Drive are trademarks of their owners. Hermes is an independent tool. © 2026 Solarity AI LLC. Solarity AI™ is a trademark of Solarity AI LLC.</p>
+  </div>
+</footer>
+
+<script src="models.js"></script>
+<script src="planner.js"></script>
+</body>
+</html>

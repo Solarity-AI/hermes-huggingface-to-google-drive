@@ -9,9 +9,9 @@ cd "$(dirname "$0")"
 ok()   { printf '\n  \033[32m✅ %s\033[0m\n' "$1"; }
 warn() { printf '\n  \033[33m⚠ %s\033[0m\n' "$1"; }
 bad()  { printf '\n  \033[31m❌ %s\033[0m\n\n' "$1"; exit 1; }
-DEST="${CHARON_DEST:-gdrive:HF Model Archive}"
+DEST="${HERMES_DEST:-gdrive:HF Model Archive}"
 
-printf '\n  \033[36mcharon-hf-to-drive: install\033[0m\n'
+printf '\n  \033[36mHermes: install\033[0m\n'
 
 command -v python3 >/dev/null || { sudo apt-get update -y -q && sudo apt-get install -y -q python3; }
 command -v curl >/dev/null || { sudo apt-get update -y -q && sudo apt-get install -y -q curl unzip; }
@@ -46,11 +46,19 @@ cp queue.json ~/mirror/
 python3 ~/mirror/mirror.py --dry-run | tail -n 3 || bad "Dry run failed: Hugging Face unreachable?"
 ok "Dry run passed: every model in the queue resolves on Hugging Face"
 
-sed "s#__USER__#$(whoami)#g; s#__HOME__#$HOME#g" systemd/charon-hf-to-drive.service \
-  | sudo tee /etc/systemd/system/charon-hf-to-drive.service >/dev/null
-sudo cp systemd/charon-hf-to-drive.timer /etc/systemd/system/
+# Earlier versions installed the same copier as "charon-hf-to-drive": retire it so 2 timers never copy at once.
+if [ -f /etc/systemd/system/charon-hf-to-drive.timer ]; then
+  sudo systemctl disable --now charon-hf-to-drive.timer >/dev/null 2>&1 || true
+  sudo systemctl stop charon-hf-to-drive.service >/dev/null 2>&1 || true
+  sudo rm -f /etc/systemd/system/charon-hf-to-drive.service /etc/systemd/system/charon-hf-to-drive.timer
+  warn "Retired the old charon-hf-to-drive timer (same copier, old name); copying resumes under Hermes"
+fi
+
+sed "s#__USER__#$(whoami)#g; s#__HOME__#$HOME#g" systemd/hermes-hf-to-drive.service \
+  | sudo tee /etc/systemd/system/hermes-hf-to-drive.service >/dev/null
+sudo cp systemd/hermes-hf-to-drive.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now charon-hf-to-drive.timer >/dev/null 2>&1
-sudo systemctl start --no-block charon-hf-to-drive.service
+sudo systemctl enable --now hermes-hf-to-drive.timer >/dev/null 2>&1
+sudo systemctl start --no-block hermes-hf-to-drive.service
 ok "Copying started. It runs every hour until every model is copied and verified."
 printf '\n  Progress: rclone cat "%s/STATUS.md"\n  Logs:     tail -f ~/mirror/logs/$(date +%%Y-%%m-%%d).log\n\n' "$DEST"
