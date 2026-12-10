@@ -1,8 +1,10 @@
+<p align="center"><a href="https://solarityai.com"><img src="docs/assets/solarity-ai-logo.png" alt="Solarity AI" height="44"></a></p>
+
 # charon-hf-to-drive
 
 Copy big open-weight AI models from Hugging Face straight into your own Google Drive. Nothing is saved on your PC, and it runs on a free Google Cloud VM.
 
-By [Solarity AI](https://github.com/Solarity-AI). MIT license.
+By [Solarity AI](https://solarityai.com). Free to use under the [Solarity AI Use License](#license).
 
 ## In 1 minute
 
@@ -208,3 +210,13 @@ Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <
 **Verification:** `rclone hashsum sha256 <dest>` (Drive stores SHA-256; falls back to `--download`) compared with `lfs.sha256`; a repo is `verified` when every LFS hash matches and the bytes on Drive cover the manifest.
 
 **Checks before a PR:** `python3 -m py_compile mirror.py`, `bash -n install.sh setup/*.sh`, and a PowerShell parse of `setup/*.ps1`.
+
+## License
+
+Free to download and use, personally or inside your organization, under the [Solarity AI Use License](LICENSE). Selling, redistributing or publishing modified versions needs written permission from Solarity AI LLC.
+
+The models it copies are not part of this repository: each keeps its own license, set by its owner on Hugging Face.
+
+---
+Made by [Solarity AI](https://solarityai.com) · Always Better.
+© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the [Solarity AI Use License](LICENSE); see [TRADEMARKS.md](TRADEMARKS.md).

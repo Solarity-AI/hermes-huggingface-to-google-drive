@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 # connect-drive.sh (macOS / Linux): connects rclone to your Google Drive through your own free sign-in app
 # (a "Desktop app" OAuth client, README step 2). Your own client avoids rclone's shared one, which Google
 # rate-limits ("Error 403: rate_limit_exceeded"). Creates the rclone remote "gdrive" with the drive.file scope,

@@ -1,4 +1,6 @@
-﻿# deploy-gcp.ps1 (Windows): creates the free Google Cloud VM (e2-micro, us-central1) if it doesn't exist,
+﻿# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
+# deploy-gcp.ps1 (Windows): creates the free Google Cloud VM (e2-micro, us-central1) if it doesn't exist,
 # copies this repo and your rclone "gdrive" remote to it, then runs install.sh there to start hourly copying.
 # Needs: Google Cloud CLI (signed in), rclone with the "gdrive" remote from setup\connect-drive.ps1.
 # Usage: powershell -ExecutionPolicy Bypass -File setup\deploy-gcp.ps1 -Project <PROJECT_ID> [-Zone us-central1-a] [-Vm charon-hf-to-drive]

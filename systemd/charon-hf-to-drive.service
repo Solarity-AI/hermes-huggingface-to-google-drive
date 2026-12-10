@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 [Unit]
 Description=Stream Hugging Face models into Google Drive (rolling 24 h share)
 After=network-online.target
