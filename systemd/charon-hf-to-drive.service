@@ -1,0 +1,12 @@
+[Unit]
+Description=Stream Hugging Face models into Google Drive (rolling 24 h share)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+# Optional: Environment=CHARON_DEST=gdrive:Another Folder
+ExecStart=/usr/bin/flock -n /tmp/charon-hf-to-drive.lock /usr/bin/python3 __HOME__/mirror/mirror.py
+Nice=10
+TimeoutStartSec=infinity

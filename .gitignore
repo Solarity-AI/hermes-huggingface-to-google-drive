@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+client_secret_*.json
+rclone.conf
+*.conf
+hf-token.txt
+state.json
+logs/

@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""charon-hf-to-drive: stream Hugging Face model repos into Google Drive with rclone.
+
+No model data touches local disk: rclone streams each file from Hugging Face to Drive.
+Keeps uploads under a rolling 24 h budget (Drive allows 750 GB per user per day),
+pins every repo to one commit, and verifies every LFS file by SHA-256.
+Runs hourly from a systemd timer; each run does what the budget allows and exits.
+"""
+import argparse
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+import urllib.request
+
+HOME = pathlib.Path.home() / "mirror"
+QUEUE = HOME / "queue.json"
+STATE = HOME / "state.json"
+LISTS = HOME / "lists"
+LOGS = HOME / "logs"
+ROOT = os.environ.get("CHARON_DEST", "gdrive:HF Model Archive")  # rclone remote:folder
+GB = 10**9
+_tok_file = HOME / "hf-token.txt"
+HF_TOKEN = os.environ.get("HF_TOKEN") or (_tok_file.read_text().strip() if _tok_file.exists() else "")
+UA = {"User-Agent": "charon-hf-to-drive/1.0"}
+if HF_TOKEN:  # only needed for gated repos (accept their terms on the model page first)
+    UA["Authorization"] = f"Bearer {HF_TOKEN}"
+
+
+def log(msg):
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    print(f"{stamp} {msg}", flush=True)
+
+
+def http_json(url, tries=6):
+    last = None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # network resets happen; back off and retry
+            last = e
+            time.sleep(2 ** (i + 1))
+    raise RuntimeError(f"GET {url} failed: {last}")
+
+
+def rclone(args, check=False, capture=True):
+    p = subprocess.run(["rclone"] + args, capture_output=capture, text=True)
+    if check and p.returncode != 0:
+        raise RuntimeError(f"rclone {' '.join(args[:2])} failed ({p.returncode}): {p.stderr[-500:]}")
+    return p
+
+
+def load(path, default):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def save_state(state):
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=1))
+    tmp.replace(STATE)
+
+
+def drive_bytes(dest):
+    p = rclone(["size", "--json", dest])
+    if p.returncode != 0:
+        return 0
+    return json.loads(p.stdout).get("bytes", 0)
+
+
+def used_last_24h(state):
+    cutoff = time.time() - 24 * 3600
+    return sum(b for t, b in state["ledger"] if t >= cutoff)
+
+
+def manifest(entry, state):
+    repo = entry["repo"]
+    m = state["models"].setdefault(repo, {"status": "queued", "sha": None})
+    rev = m["sha"] or "main"
+    info = http_json(f"https://huggingface.co/api/models/{repo}/revision/{rev}?blobs=true")
+    m["sha"] = info["sha"]
+    excl = tuple(entry.get("exclude_prefixes") or ())
+    files = []
+    for s in info.get("siblings", []):
+        name = s["rfilename"]
+        if excl and name.startswith(excl):
+            continue
+        files.append({"path": name, "size": s.get("size") or 0,
+                      "sha256": (s.get("lfs") or {}).get("sha256")})
+    lic = (info.get("cardData") or {}).get("license")
+    return m, files, lic
+
+
+def verify(dest, files):
+    """Return list of LFS files whose Drive SHA-256 does not match Hugging Face's."""
+    p = rclone(["hashsum", "sha256", dest])
+    if p.returncode != 0 or not p.stdout.strip():
+        p = rclone(["hashsum", "sha256", "--download", dest])
+    got = {}
+    for line in p.stdout.splitlines():
+        parts = line.split(None, 1)
+        if len(parts) == 2:
+            got[parts[1].strip()] = parts[0].strip().lower()
+    return [f["path"] for f in files if f["sha256"] and got.get(f["path"]) != f["sha256"]]
+
+
+def copy_repo(entry, m, files, budget_left, method, pilot):
+    repo, sha = entry["repo"], m["sha"]
+    slug = repo.replace("/", "__")
+    dest = f"{ROOT}/{slug}"
+    if pilot:
+        small = [f for f in files if not f["sha256"]]
+        big = [f for f in files if f["sha256"]][:1]
+        files = small + big
+    LISTS.mkdir(parents=True, exist_ok=True)
+    lst = LISTS / f"{slug}.txt"
+    lst.write_text("\n".join(f["path"] for f in files) + "\n")
+    base = f"https://huggingface.co/{repo}/resolve/{sha}/"
+    logfile = LOGS / f"{time.strftime('%Y-%m-%d')}.log"
+    cap = max(1, int(budget_left / GB))
+    if method == "http":
+        # --no-traverse: HF serves no directory listing, so without it rclone fails with "directory not found" (exit 3).
+        args = ["copy", ":http:", dest, "--http-url", base, "--files-from", str(lst), "--no-traverse",
+                "--size-only", "--transfers", "4", "--checkers", "4", "--drive-chunk-size", "64M",
+                "--max-transfer", f"{cap}G", "--cutoff-mode", "soft", "--drive-stop-on-upload-limit",
+                "--retries", "5", "--low-level-retries", "20", "--stats", "10m", "--stats-one-line",
+                "--log-level", "INFO", "--log-file", str(logfile)]
+        if HF_TOKEN:
+            args += ["--http-headers", f"Authorization,Bearer {HF_TOKEN}"]
+        return rclone(args).returncode, dest, files
+    # copyurl fallback: one file at a time, skip files already at full size
+    present = {}
+    p = rclone(["lsjson", "-R", "--files-only", dest])
+    if p.returncode == 0:
+        present = {o["Path"]: o["Size"] for o in json.loads(p.stdout or "[]")}
+    sent = 0
+    for f in files:
+        if present.get(f["path"]) == f["size"]:
+            continue
+        if sent >= budget_left:
+            return 8, dest, files
+        rc = rclone(["copyurl", base + f["path"], f"{dest}/{f['path']}", "--drive-chunk-size", "64M",
+                     "--drive-stop-on-upload-limit", "--retries", "5", "--low-level-retries", "20",
+                     "--log-level", "INFO", "--log-file", str(logfile)]
+                    + (["--header", f"Authorization: Bearer {HF_TOKEN}"] if HF_TOKEN else [])).returncode
+        if rc != 0:
+            return rc, dest, files
+        sent += f["size"]
+    return 0, dest, files
+
+
+def write_status(queue, state, note):
+    rows = ["| # | Model | State |", "|---|---|---|"]
+    for i, e in enumerate(queue, 1):
+        m = state["models"].get(e["repo"], {})
+        st = m.get("status", "queued")
+        icon = {"verified": "✅ verified", "in_progress": "⏳ copying", "queued": "⏸ queued"}.get(st, st)
+        done = m.get("bytes_done", 0) / GB
+        rows.append(f"| {i} | {e['repo']} | {icon} · {done:,.0f} of {e.get('gb', 0):,.0f} GB |")
+    body = (f"# HF Model Archive status\n\nUpdated {time.strftime('%Y-%m-%d %H:%M %Z')}\n\n"
+            f"Uploaded in the last 24 h: {used_last_24h(state)/GB:,.0f} GB\n\n{note}\n\n" + "\n".join(rows) + "\n")
+    subprocess.run(["rclone", "rcat", f"{ROOT}/STATUS.md"], input=body, text=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--budget-gb", type=float, default=730)
+    ap.add_argument("--hold-after-gb", type=float, default=0, help="pause for good after this lifetime total (0 = off)")
+    ap.add_argument("--group", help="copy only queue entries with this group (e.g. frontier, uncensored)")
+    ap.add_argument("--method", choices=["http", "copyurl"], default="http")
+    ap.add_argument("--pilot", help="repo: copy small files + first LFS file only")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    LOGS.mkdir(parents=True, exist_ok=True)
+    queue = load(QUEUE, [])
+    if a.group:
+        queue = [e for e in queue if e.get("group") == a.group]
+    state = load(STATE, {"models": {}, "ledger": [], "blocked_until": 0, "lifetime_bytes": 0})
+    state["ledger"] = [x for x in state["ledger"] if x[0] >= time.time() - 48 * 3600]
+
+    if a.pilot:
+        queue = [e for e in load(QUEUE, []) if e["repo"] == a.pilot] or [{"repo": a.pilot}]
+        budget = 30 * GB
+    else:
+        if time.time() < state.get("blocked_until", 0):
+            log("Drive upload limit hit recently; waiting for the next hourly run")
+            return 0
+        if a.hold_after_gb and state.get("lifetime_bytes", 0) >= a.hold_after_gb * GB:
+            log("holding: lifetime total reached --hold-after-gb")
+            write_status(queue, state, "⏸ Paused: --hold-after-gb reached.")
+            return 0
+        budget = a.budget_gb * GB - used_last_24h(state)
+        if budget < 5 * GB:
+            log(f"24 h budget used ({used_last_24h(state)/GB:.0f} GB); next hourly run will continue")
+            write_status(queue, state, "⏸ Daily Drive limit reached; resumes automatically.")
+            save_state(state)
+            return 0
+
+    note = "⏳ Copying."
+    for entry in queue:
+        m, files, lic = manifest(entry, state)
+        if m["status"] == "verified" and not a.pilot:
+            continue
+        slug = entry["repo"].replace("/", "__")
+        dest = f"{ROOT}/{slug}"
+        src = {"repo": entry["repo"], "commit": m["sha"], "license": lic,
+               "captured": time.strftime("%Y-%m-%d %H:%M"), "files": files}
+        if a.dry_run:
+            log(f"would copy {entry['repo']}@{m['sha'][:10]} ({len(files)} files) to {dest}")
+            continue
+        subprocess.run(["rclone", "rcat", f"{dest}/_source.json"], input=json.dumps(src, indent=1), text=True)
+        m["status"] = "in_progress"
+        before = drive_bytes(dest)
+        log(f"copying {entry['repo']}@{m['sha'][:10]}, budget {budget/GB:.0f} GB, method {a.method}")
+        rc, dest, sent_files = copy_repo(entry, m, files, budget, a.method, bool(a.pilot))
+        after = drive_bytes(dest)
+        delta = max(0, after - before)
+        state["ledger"].append([time.time(), delta])
+        state["lifetime_bytes"] = state.get("lifetime_bytes", 0) + delta
+        m["bytes_done"] = after
+        budget -= delta
+        log(f"{entry['repo']}: rclone exit {rc}, +{delta/GB:.1f} GB, {after/GB:.1f} GB on Drive")
+        save_state(state)
+
+        if rc == 0:
+            bad = verify(dest, sent_files)
+            want = sum(f["size"] for f in sent_files)
+            if not bad and after >= want - 10**6:
+                if not a.pilot:
+                    m["status"] = "verified"
+                log(f"{entry['repo']}: SHA-256 OK for {sum(1 for f in sent_files if f['sha256'])} files")
+            elif bad:
+                log(f"{entry['repo']}: SHA-256 mismatch {bad[:5]}; deleting those for re-copy")
+                for path in bad:
+                    rclone(["deletefile", f"{dest}/{path}"])
+                save_state(state)
+                if a.pilot:
+                    return 2
+            save_state(state)
+            if a.pilot:
+                return 0
+            continue
+        if rc == 8:
+            note = "⏸ Daily budget reached; resumes automatically."
+            break
+        logtxt = (LOGS / f"{time.strftime('%Y-%m-%d')}.log").read_text(errors="ignore")[-20000:]
+        if rc == 7 and ("uploadLimitExceeded" in logtxt or "userRateLimitExceeded" in logtxt
+                        or "upload limit" in logtxt.lower()):
+            state["blocked_until"] = time.time() + 3600
+            note = "⏸ Drive's daily upload limit reached; retrying hourly."
+            break
+        note = f"❌ rclone exit {rc} on {entry['repo']}; retrying next hour."
+        save_state(state)
+        write_status(queue, state, note)
+        return 1
+    else:
+        if all(state["models"].get(e["repo"], {}).get("status") == "verified" for e in queue):
+            note = "✅ All models copied and verified."
+    if a.dry_run:  # never write state: a dry run may overlap a real run (install.sh runs one)
+        return 0
+    save_state(state)
+    if not a.pilot:
+        write_status(queue, state, note)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

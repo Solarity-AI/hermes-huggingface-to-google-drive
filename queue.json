@@ -1,0 +1,22 @@
+[
+  {"repo": "baidu/ERNIE-5.5-Flash-Preview", "gb": 165.9, "group": "frontier"},
+  {"repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "gb": 510.3, "group": "frontier"},
+  {"repo": "moonshotai/Kimi-K3.1-Pro", "gb": 1561.4, "group": "frontier"},
+  {"repo": "stepfun-ai/Step-5-Preview", "gb": 650.3, "group": "frontier"},
+  {"repo": "Amazon-FMR/Ergo", "gb": 626.1, "group": "frontier"},
+  {"repo": "tencent/Hy4", "gb": 1548.9, "group": "frontier"},
+  {"repo": "inclusionAI/Ling-3.2-flash", "gb": 574.7, "group": "frontier"},
+  {"repo": "zai-org/GLM-5.3", "gb": 755.7, "group": "frontier"},
+  {"repo": "thinkingmachines/Inkling-2-Small", "gb": 393.5, "group": "frontier"},
+  {"repo": "XiaomiMiMo/MiMo-V2.6-Pro-RL", "gb": 573.5, "group": "frontier"},
+  {"repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored", "gb": 113.7, "group": "uncensored"},
+  {"repo": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive", "gb": 247.4, "group": "uncensored"},
+  {"repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated", "gb": 55.6, "group": "uncensored"},
+  {"repo": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8", "gb": 510.3, "group": "uncensored"},
+  {"repo": "OpenUncensored/Ergo-Uncensored", "gb": 626.1, "group": "uncensored"},
+  {"repo": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw", "gb": 292.8, "group": "uncensored"},
+  {"repo": "OpenUncensored/Inkling-2-Mini-Uncensored", "gb": 20.2, "group": "uncensored"},
+  {"repo": "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP", "gb": 18.2, "group": "uncensored"},
+  {"repo": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized", "gb": 93.2, "group": "uncensored"},
+  {"repo": "ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8", "gb": 166.9, "group": "uncensored"}
+]
