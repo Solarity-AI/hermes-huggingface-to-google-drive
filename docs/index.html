@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> -->
+<!-- SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,7 +8,7 @@
 <title>Hermes: copy Hugging Face models to your Google Drive, free</title>
 <meta name="description" content="Hermes copies big open-weight AI models from Hugging Face straight into your Google Drive on a free Google Cloud VM. Plan the TB, days and Drive plan.">
 <link rel="canonical" href="https://hermes.solarityai.com/">
-<meta name="theme-color" content="#0E1B2C">
+<meta name="theme-color" content="#0D1120">
 <meta property="og:title" content="Hermes: copy Hugging Face models to your Google Drive, free">
 <meta property="og:description" content="Copy 9.5 TB of open AI models into your own Google Drive. Free, nothing stored on your PC, 20 models in 14 days. Plan your archive first.">
 <meta property="og:type" content="website">
@@ -20,10 +22,11 @@
 <meta name="twitter:title" content="Hermes: copy Hugging Face models to your Google Drive, free">
 <meta name="twitter:description" content="Copy 9.5 TB of open AI models into your own Google Drive. Free, nothing stored on your PC, 20 models in 14 days.">
 <meta name="twitter:image" content="https://hermes.solarityai.com/og.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1B2C'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='13' y='5' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='21' y='5' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='5' y='13' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23FF5A1F'/%3E%3Crect x='21' y='13' width='6' height='6' fill='%23F7F9FB'/%3E%3Crect x='5' y='21' width='6' height='6' fill='%23F7F9FB'/%3E%3Crect x='13' y='21' width='6' height='6' fill='%2344536A'/%3E%3Crect x='21' y='21' width='6' height='6' fill='%2344536A'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/solarity-sun-mark-64.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/solarity-sun-mark-on-navy-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -36,7 +39,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "author": {"@type": "Organization", "name": "Solarity AI LLC", "url": "https://solarityai.com"},
+  "author": {"@type": "Organization", "name": "Solarity AI", "url": "https://solarityai.com", "logo": "https://hermes.solarityai.com/assets/solarity-ai-logo.png"},
   "sameAs": "https://github.com/Solarity-AI/hermes-huggingface-to-google-drive",
   "license": "https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/LICENSE"
 }
@@ -59,7 +62,11 @@
 
 <header class="band">
   <div class="wrap top">
-    <a class="mark" href="#top"><b>Hermes</b><span>by Solarity AI</span></a>
+    <div class="mark">
+      <a class="mark-sun" href="https://solarityai.com" rel="noopener" aria-label="Solarity AI"><img src="assets/solarity-sun-mark-192.png" alt="" width="36" height="36"></a>
+      <a class="mark-name" href="#top"><b>Hermes</b></a>
+      <a class="mark-by" href="https://solarityai.com" rel="noopener">by Solarity AI</a>
+    </div>
     <nav class="nav" aria-label="Page">
       <a href="#planner">Planner</a>
       <a href="#setup">Setup</a>
@@ -74,7 +81,8 @@
   <!-- 1. Hero -->
   <section class="wrap hero" aria-labelledby="h-hero">
     <div class="hero-copy">
-      <h1 id="h-hero">Copy Hugging Face models straight into your Google Drive.</h1>
+      <p class="eyebrow">Hermes by Solarity AI</p>
+      <h1 id="h-hero">Copy Hugging Face models straight into <span class="hl">your Google Drive.</span></h1>
       <p class="lede">Hermes runs on a free Google Cloud VM and streams every file to your own Drive. Nothing is stored on your PC.</p>
       <ul class="card facts">
         <li><b>20 models</b><span>curated, 9,504.7 GB in total</span></li>
@@ -86,6 +94,7 @@
         <a class="btn btn-primary" href="#planner">Plan my archive <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn" href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive" rel="noopener">View on GitHub <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
       </div>
+      <p class="madeby"><img src="assets/solarity-sun-mark-64.png" alt="" width="32" height="32"><span>Made by <a href="https://solarityai.com" rel="noopener">Solarity AI</a>. Free to use, and every line of the code is open to read.</span></p>
     </div>
 
     <div class="flow" role="img" aria-label="Flow diagram: 20 models on Hugging Face stream through a small free Google Cloud VM into your Google Drive, up to 730 GB a day. Your PC is only used for the one-time setup.">
@@ -120,7 +129,7 @@
         <p>Hugging Face to a free VM to your Drive, in 3 facts and 1 replay.</p>
       </div>
       <div class="sec-b wide">
-        <div class="card quiet how">
+        <div class="card how">
           <ol class="rail">
             <li>
               <span class="leg">Hugging Face <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg> VM</span>
@@ -143,7 +152,7 @@
             </li>
           </ol>
           <figure class="demo">
-            <img src="demo.gif" alt="Replay of the deploy script's real output, then STATUS.md 50 minutes later" width="1200" height="675" loading="lazy" decoding="async">
+            <img src="demo.gif" alt="Replay of the deploy script's real output, then STATUS.md 50 minutes later" width="1200" height="417" loading="lazy" decoding="async">
             <figcaption>The deploy script's real output, then the progress file on Drive 50 minutes later.</figcaption>
           </figure>
         </div>
@@ -171,7 +180,7 @@
             <div id="totals-done" role="status"></div>
           </div>
 
-          <div class="card quiet mapcard">
+          <div class="card mapcard">
             <div class="stage">
               <div class="boardwrap">
                 <div class="axis" aria-hidden="true"><span>TB</span><span>100 GB per block</span></div>
@@ -189,7 +198,7 @@
         </div>
 
         <div class="listcol">
-          <div class="card quiet listcard">
+          <div class="card listcard">
             <div class="tools">
               <label class="field"><span class="lbl">Search models</span>
                 <span class="inp"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Kimi, GLM, HauhauCS" autocomplete="off" spellcheck="false"></span>
@@ -381,16 +390,39 @@ cd hermes-huggingface-to-google-drive</code></pre><button class="copy" type="but
   </div>
 </main>
 
-<!-- 7. Footer -->
+<!-- 7. Footer: the Solarity AI band -->
 <footer>
   <div class="wrap foot">
-    <div class="foot-l">
-      <span>By Solarity AI</span>
-      <a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/LICENSE" rel="noopener">Solarity AI Use License</a>
-      <a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive" rel="noopener">Hermes on GitHub</a>
-      <a href="https://github.com/Solarity-AI" rel="noopener">Solarity AI on GitHub</a>
+    <div class="foot-brand">
+      <a class="foot-logo" href="https://solarityai.com" rel="noopener"><img src="assets/solarity-ai-logo.png" alt="" width="64" height="64"><span>Solarity AI</span></a>
+      <p class="foot-tag">Building for human potential.</p>
+      <p class="foot-by">Hermes is made by Solarity AI and free to use under the Solarity AI Use License.</p>
     </div>
-    <p>Hugging Face and Google Drive are trademarks of their owners. Hermes is an independent tool. © 2026 Solarity AI LLC. Solarity AI™ is a trademark of Solarity AI LLC.</p>
+    <nav class="foot-col" aria-label="Solarity AI">
+      <p class="eyebrow">Solarity AI</p>
+      <ul>
+        <li><a href="https://solarityai.com" rel="noopener">solarityai.com</a></li>
+        <li><a href="https://github.com/Solarity-AI" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/company/solarity-ai-company" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/solarity_ai" rel="noopener">X</a></li>
+        <li><a href="https://www.youtube.com/@solarity_ai" rel="noopener">YouTube</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Hermes">
+      <p class="eyebrow">Hermes</p>
+      <ul>
+        <li><a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive" rel="noopener">Hermes on GitHub</a></li>
+        <li><a href="https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/LICENSE" rel="noopener">Solarity AI Use License</a></li>
+        <li><a href="#planner">Plan your archive</a></li>
+        <li><a href="#setup">Set up in 4 steps</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap">
+    <div class="foot-legal">
+      <p>Hugging Face and Google Drive are trademarks of their owners. Hermes is an independent tool.</p>
+      <p>© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC.</p>
+    </div>
   </div>
 </footer>
 

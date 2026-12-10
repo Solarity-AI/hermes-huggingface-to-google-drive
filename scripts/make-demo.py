@@ -16,8 +16,12 @@ import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-W, H = 1200, 675
-BG, BAR, INK, MUTED, OK, HEAD, PROMPT = "#0E1116", "#1A1F27", "#E6EDF3", "#9DA7B3", "#3FB950", "#58C4DC", "#F2CC60"
+W = 1200
+TOP, LINE, ROWS = 72, 38, 9  # first text row, row height, rows on screen
+H = TOP + (ROWS - 1) * LINE + 41  # 417: the 9th row of text plus at most 24 px under its letters, so the panel is never part empty
+# Solarity AI blue palette: Deep navy, Midnight, Cloud, Haze, Azure, Sky, Sunlight (the 1 warm accent: the prompt).
+BG, BAR, INK, MUTED, OK, HEAD, PROMPT = "#0D1120", "#161B3D", "#F3F7FC", "#94A8C4", "#48CAE4", "#90E0EF", "#FFD166"
+DOTS = ["#2A2F6B", "#2A2F6B", "#2A2F6B"]  # window dots in Navy line
 
 
 def font(names, size):
@@ -34,7 +38,8 @@ MONO = font(["consola.ttf", "DejaVuSansMono.ttf", "Menlo.ttc"], 22)
 MONO_B = font(["consolab.ttf", "DejaVuSansMono-Bold.ttf", "Menlo.ttc"], 22)
 SYM = font(["seguisym.ttf", "DejaVuSans.ttf", "Apple Symbols.ttf"], 22)
 
-# (kind, text, hold_ms). Kinds: cmd (typed), head, ok, info, blank, table.
+# (kind, text, hold_ms). Kinds: cmd (typed), head, ok, info, table; clear splits the 2 scenes (deploy, then status).
+# The terminal scrolls: it always shows the last ROWS lines, and the replay starts and ends on the full deploy output.
 SCRIPT = [
     ("cmd", 'powershell -File setup\\deploy-gcp.ps1 -Project my-archive', 500),
     ("head", "Hermes: deploy to Google Cloud project my-archive", 500),
@@ -61,11 +66,11 @@ def frame(lines, cursor=None):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 44], fill=BAR)
-    for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"]):
+    for i, c in enumerate(DOTS):
         d.ellipse([20 + i * 26, 15, 34 + i * 26, 29], fill=c)
     d.text((W // 2, 22), "Hermes · deploy (replay of real output)", font=MONO, fill=MUTED, anchor="mm")
-    y = 72
-    for kind, text in lines:
+    y = TOP
+    for kind, text in lines[-ROWS:]:
         x = 32
         if kind == "cmd":
             d.text((x, y), "PS>", font=MONO_B, fill=PROMPT)
@@ -77,7 +82,7 @@ def frame(lines, cursor=None):
             d.text((x + 40, y), text, font=MONO, fill=INK)
         elif kind in ("info", "table"):
             d.text((x, y), text, font=MONO, fill=INK if kind == "table" else MUTED)
-        y += 38 if kind != "table" else 32
+        y += LINE
     if cursor:
         d.rectangle([cursor[0], cursor[1] + 2, cursor[0] + 11, cursor[1] + 24], fill=INK)
     return im
@@ -87,29 +92,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ffmpeg", default=shutil.which("ffmpeg"))
     a = ap.parse_args()
-    frames, durs, shown = [], [], []
-    for kind, text, hold in SCRIPT:
-        if kind == "clear":
-            shown = []
-            continue
-        if kind == "cmd":
-            for n in range(0, len(text) + 1, 3):
-                cur = (32 + 52 + MONO.getlength(text[:n]), 72 + len(shown) * 38)
-                frames.append(frame(shown + [("cmd", text[:n])], cur))
-                durs.append(40)
-            shown.append((kind, text))
-            frames.append(frame(shown))
+    cut = [k for k, _, _ in SCRIPT].index("clear")
+    deploy, status = SCRIPT[:cut], SCRIPT[cut + 1:]
+    # Frame 0 is what still previews (a paused GIF, link cards, reduced motion) show: the full deploy output. The status
+    # scene then scrolls in under it, and the deploy scene scrolls in again, so every frame is a full terminal.
+    buf = [(k, t) for k, t, _ in deploy]
+    frames, durs = [frame(buf)], [2500]
+    for scene in (status, deploy):
+        for kind, text, hold in scene:
+            if kind == "cmd":
+                for n in range(0, len(text) + 1, 3):
+                    view = (buf + [("cmd", text[:n])])[-ROWS:]
+                    cur = (32 + 52 + MONO.getlength(text[:n]), TOP + (len(view) - 1) * LINE)
+                    frames.append(frame(view, cur))
+                    durs.append(40)
+            buf.append((kind, text))
+            frames.append(frame(buf))
             durs.append(hold)
-            continue
-        shown.append((kind, text))
-        frames.append(frame(shown))
-        durs.append(hold)
-        if kind == "ok" and text.startswith("Copying started"):
-            full_deploy = frames[-1]
-    # Frame 0 is what still previews (a paused GIF, link cards, reduced motion) show: open on the full deploy output
-    # instead of an empty terminal mid-typing.
-    frames.insert(0, full_deploy)
-    durs.insert(0, 2500)
+    # The last frame equals frame 0 (the full deploy output), so drop it: the loop lands on frame 0's hold.
+    frames.pop()
+    durs.pop()
     out = ROOT / "docs"
     out.mkdir(exist_ok=True)
     pal = [f.convert("P", palette=Image.ADAPTIVE, colors=32) for f in frames]

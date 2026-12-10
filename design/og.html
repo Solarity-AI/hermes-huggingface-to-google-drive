@@ -1,44 +1,51 @@
 <!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> -->
+<!-- SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Hermes share card (1200 x 630)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
 <style>
-:root{--canvas:#E9EEF3;--grid:#DCE3EB;--panel:#F7F9FB;--raised:#FFFFFF;--ink:#0E1B2C;--muted:#44536A;--control-line:#6A788C;--action:#FF5A1F;
-  --label-hf:#FFD21E;--label-drive:#1A73E8;--map-1:#0E1B2C;--map-2:#9AA7B6;--map-3:#44536A;--map-4:#C9D2DC}
+/* Solarity AI blue palette (brand kit). Sunlight only on "Google Drive."; third-party colors only as the 2 end-label dots. */
+:root{--canvas:#0D1120;--card:#161B3D;--raised:#1F225C;--line:#2A2F6B;--ink:#F3F7FC;--soft:#C3D3E6;--muted:#94A8C4;--accent:#48CAE4;--link:#90E0EF;--highlight:#FFD166;
+  --label-hf:#FFD21E;--label-drive:#1A73E8;--map-1:#BAE6FD;--map-2:#94A8C4;--map-3:#0077B6;--map-4:#48CAE4}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{color:var(--ink);font:400 24px/1.4 "IBM Plex Sans",system-ui,sans-serif;background-color:var(--canvas);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;
-  padding:44px 64px;display:grid;grid-template-rows:auto 1fr auto;gap:28px}
-h1{font:800 56px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;max-width:1000px}
-.sub{margin-top:16px;font-weight:500;font-size:28px}
+body{color:var(--ink);font:400 24px/1.4 Manrope,Arial,sans-serif;background-color:var(--canvas);
+  background-image:radial-gradient(760px 460px at 74% 46%,rgba(0,119,182,.25),rgba(0,119,182,0) 72%);
+  padding:40px 64px;display:grid;grid-template-rows:auto 1fr auto;gap:24px;position:relative}
+h1{font:600 60px/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em;max-width:1040px}
+h1 span{color:var(--highlight)}
+.sub{margin-top:16px;font-weight:600;font-size:26px;color:var(--soft)}
 .flow{display:grid;grid-template-columns:300px 1fr 190px 1fr 300px;align-items:center}
-.node{position:relative;background:var(--raised);border:3px solid var(--ink);border-radius:12px;padding:30px 20px 16px;height:228px}
-.tab{position:absolute;top:-20px;left:16px;padding:4px 12px;border:3px solid var(--ink);border-radius:6px;font-weight:600;font-size:20px;line-height:1.25;white-space:nowrap}
-.hf{background:var(--label-hf)}.drive{background:var(--label-drive);color:#fff}.vm{background:var(--ink);color:#fff}
-.t{font:700 28px/1.2 "Bricolage Grotesque",sans-serif}
+.node{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:30px 20px 16px;height:212px}
+.tab{position:absolute;top:-20px;left:16px;display:flex;align-items:center;gap:10px;padding:4px 14px;border:2px solid var(--line);border-radius:8px;background:var(--raised);font-weight:700;font-size:20px;line-height:1.25;white-space:nowrap}
+.tab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.hf::before{background:var(--label-hf)}.drive::before{background:var(--label-drive)}
+.t{font:600 28px/1.2 Newsreader,Georgia,serif}
 .s{font-size:18px;color:var(--muted)}
 .bars{display:grid;gap:2px;margin-top:8px}
 .bars i{display:block;height:3px}
-.mini{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px;width:128px}
-.mini i{aspect-ratio:1;border:1px solid var(--control-line);background:var(--raised)}
+.mini{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px;width:128px;padding:6px;background:var(--canvas);border-radius:6px;box-sizing:content-box}
+.mini i{aspect-ratio:1;border:1px solid var(--line);background:var(--card)}
 .drv{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
 .drv .t{font:500 20px/1.3 "IBM Plex Mono",monospace;grid-column:1/-1;margin-bottom:2px}
-.wire{position:relative;height:3px;background:var(--ink)}
-.wire::after{content:"";position:absolute;right:-1px;top:-8px;border-left:14px solid var(--ink);border-top:9.5px solid transparent;border-bottom:9.5px solid transparent}
+.wire{position:relative;height:3px;background:var(--accent)}
+.wire::after{content:"";position:absolute;right:-1px;top:-8px;border-left:14px solid var(--accent);border-top:9.5px solid transparent;border-bottom:9.5px solid transparent}
 .node.mid{height:auto;padding:28px 16px 16px}
-.foot{display:flex;justify-content:space-between;align-items:baseline;font-size:24px}
-.foot b{font:800 30px/1 "Bricolage Grotesque",sans-serif;margin-right:16px}
-.foot .url{font-weight:600;border-bottom:4px solid var(--action);padding-bottom:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:24px}
+.brand{display:flex;align-items:center;gap:18px;color:var(--soft);font-weight:600}
+.brand img{display:block;width:56px;height:56px}
+.brand b{font:600 34px/1 Newsreader,Georgia,serif;color:var(--ink);margin-right:-2px}
+.foot .url{font-weight:700;color:var(--link);border-bottom:3px solid var(--accent);padding-bottom:2px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Copy 9.5 TB of AI models to your Google Drive.</h1>
+  <h1>Copy 9.5 TB of AI models to your <span>Google Drive.</span></h1>
   <p class="sub">Free · nothing on your PC · 20 models · 14 days</p>
 </header>
 <div class="flow">
@@ -48,7 +55,7 @@ h1{font:800 56px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;max-
   <div class="wire"></div>
   <div class="node drv"><span class="tab drive">Your Google Drive</span><p class="t">HF Model Archive/</p><div class="mini" id="mini"></div><p class="s">1 block = 100 GB</p></div>
 </div>
-<div class="foot"><span><b>Hermes</b>by Solarity AI</span><span class="url">hermes.solarityai.com</span></div>
+<div class="foot"><span class="brand"><img src="../docs/assets/solarity-ai-logo.png" alt="Solarity AI" width="56" height="56"><b>Hermes</b>by Solarity AI</span><span class="url">hermes.solarityai.com</span></div>
 <script>
 /* Sizes in GB of the 20 models, in queue order (docs/models.json, measured 2026-12-10). */
 var GB=[165.9,510.3,1561.4,650.3,626.1,1548.9,574.7,755.7,393.5,573.5,113.7,247.4,55.6,510.3,626.1,292.8,20.2,18.2,93.2,166.9];

@@ -15,11 +15,11 @@ Read this before any change to `docs/` (the landing page at https://hermes.solar
 
 The full brief is in [design/brief.md](design/brief.md). The page has 7 parts in this order: hero, how it works, planner, setup, cost, questions, footer.
 
-## Direction: Capacity map
+## Direction: Capacity map, Solarity AI blue brand, 2026-12-10
 
-A drafting-table page: a cool grey canvas with a faint 32 px grid, ink outlines, and 1 orange for the action. The signature is the block map: 1 block is 100 GB of Drive, 1 row is 1 TB, and the frame around the rows is the Google One plan that fits. The same blocks appear in the hero diagram, the planner, the favicon and the share card.
+A night-sky page in the Solarity AI blue palette: a Deep navy ground, Midnight cards with Navy line edges, Cerulean for the action, Sky for links and focus, and 1 warm word in Sunlight. The header carries the sun mark and the 2 px Horizon line; 1 soft Sky glow sits behind the hero; the footer is the Solarity AI band. The signature is still the block map: 1 block is 100 GB of Drive, 1 row is 1 TB, and the frame around the rows is the Google One plan that fits. The same blocks appear in the hero diagram, the planner and the share card.
 
-Why it won: owner pick on 2026-12-10. It is the only direction that shows the planner's answer (TB, plan, headroom) as a picture.
+Every color, font and logo rule comes from the brand kit (github.com/Solarity-AI/solarity-brand-and-press-kit: `brand/colors`, `brand/typography`, `brand/logos`). The old 32 px grid is gone: the map carries the drafting idea alone.
 
 | Direction | Result | Reason |
 |---|---|---|
@@ -32,7 +32,7 @@ Why it won: owner pick on 2026-12-10. It is the only direction that shows the pl
 | Reference | Borrow | Belongs to the source |
 |---|---|---|
 | Disk-usage block maps (defragmenter views) | Storage drawn as equal blocks you can count | The animated shuffling |
-| Engineering graph paper | A faint grid as the page ground | Blue-line printing, hand lettering |
+| Engineering graph paper | Ruled, countable squares for the map | The page-wide grid, hand lettering |
 | Transit and wiring diagrams | Labelled end stations joined by 1 line with an arrow | Route colors, station dots |
 | Seat and capacity pickers | Tick an item, the map fills at once | Prices on seats |
 | Printed data tables (IBM manuals) | Mono for ids and figures, rules instead of boxes | The corporate blue |
@@ -43,38 +43,45 @@ Defined in [docs/style.css](docs/style.css). Components use the roles, never raw
 
 ```css
 :root{
-  --canvas:#E9EEF3; --grid:#DCE3EB;      /* page ground and its 32 px grid lines */
-  --panel:#F7F9FB; --raised:#FFFFFF;     /* quiet fills; card surfaces */
-  --ink:#0E1B2C; --muted:#44536A;        /* text; metadata (on solid surfaces only) */
-  --line:#C9D2DC; --control-line:#6A788C;/* dividers; field and control edges */
-  --action:#FF5A1F; --action-hover:#FF7A47; --action-pressed:#0E1B2C; --on-action:#0E1B2C;
-  --link:#0E1B2C; --focus:#0E1B2C; --selection:#0E1B2C;
-  --success:#0F6B3E; --error:#A4161A; --disabled:#D5DBE3; --on-disabled:#4C586A;
-  --label-hf:#FFD21E; --label-drive:#1A73E8;                       /* end labels only */
-  --map-1:#0E1B2C; --map-2:#9AA7B6; --map-3:#44536A; --map-4:#C9D2DC; /* block tones */
-  --font-display:"Bricolage Grotesque"; --font-body:"IBM Plex Sans"; --font-data:"IBM Plex Mono";
+  --canvas:#0D1120; --card:#161B3D; --raised:#1F225C; --well:#0D1120; /* Deep navy; Midnight; Navy; insets in a card */
+  --line:#2A2F6B; --control-line:#94A8C4;   /* Navy line dividers; Haze control edges and hatch */
+  --ink:#F3F7FC; --soft:#C3D3E6; --muted:#94A8C4;   /* Cloud; Mist; Haze */
+  --action:#0077B6; --action-hover:#00669A; --on-action:#FFFFFF; /* Cerulean; Deep cerulean; white only here */
+  --link:#90E0EF; --focus:#90E0EF; --selection:#90E0EF;   /* Sky */
+  --accent:#48CAE4; --eyebrow:#BAE6FD;   /* Azure; Ice */
+  --highlight:#FFD166;   /* Sunlight: a few words or 1 badge per screen */
+  --success:#48CAE4; --error:#FFD166; --disabled:#0D1120; --on-disabled:#94A8C4;
+  --label-hf:#FFD21E; --label-drive:#1A73E8;   /* third-party: an 8 px dot in the 2 end labels */
+  --map-1:#BAE6FD; --map-2:#94A8C4; --map-3:#0077B6; --map-4:#48CAE4;   /* Ice, Haze, Cerulean, Azure */
+  --glow:rgba(0,119,182,.24);   /* Sky glow, behind the hero only */
+  --horizon:linear-gradient(90deg,#90E0EF,#0077B6,#FFD166);   /* 2 px under the header */
+  --font-display:Newsreader,Georgia,serif;   /* headings */
+  --font-body:Manrope,Arial,sans-serif;      /* body, controls, labels, figures */
+  --font-data:"IBM Plex Mono";               /* repo ids, commands and code only */
   --type-meta:.875rem; --type-body:1rem; --type-reading:1.125rem; --type-subhead:1.25rem;
   --type-section:1.5rem;                                   /* 14 16 18 20 24 px */
-  --type-page:clamp(1.75rem,1.25rem + .75vw,2.25rem);      /* 28-36 px */
-  --type-hero:clamp(2.5rem,1rem + 2.1vw,3.5rem);           /* 40-56 px */
-  --leading-body:1.5; --leading-heading:1.25; --measure:68ch;
-  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
-  --space-6:1.5rem; --space-8:2rem; --space-12:3rem; --space-16:4rem;
-  --space-inline:var(--space-2); --space-stack:var(--space-4);
+  --type-page:clamp(2rem,1.25rem + 1vw,2.75rem);           /* 32-44 px */
+  --type-hero:clamp(2.75rem,1rem + 2.6vw,4rem);            /* 44-64 px */
+  --leading-body:1.6; --leading-heading:1.25; --leading-figure:1.4; --measure:68ch; --caps:.04em;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem;
+  --space-8:2rem; --space-12:3rem; --space-16:4rem; --space-24:6rem;
   --space-card:var(--space-6);      /* 16 px on a phone */
-  --space-section:var(--space-12);  /* 32 px on a phone, as padding on each side of a rule */
-  --radius-control:.375rem; --radius-surface:.75rem;
-  --motion-feedback:120ms;
+  --space-section:var(--space-24);  /* 48 px on a phone, as padding on each side of a rule */
+  --radius-control:.5rem; --radius-surface:1rem; --motion-feedback:120ms;
 }
 ```
 
 | Pair | Ratio |
 |---|---|
-| Ink on canvas, grid, panel, raised | 13.3:1 or more |
-| Muted on panel, raised | 7.3:1 or more |
-| Ink on action orange | 5.5:1 |
-| White on Drive blue (label, 16 px semibold) | 4.5:1 |
-| Ink on Hugging Face yellow | 11.9:1 |
+| Cloud, Mist, Haze on Deep navy | 17.5, 12.3, 7.7:1 |
+| Cloud, Mist, Haze on Midnight (cards) | 15.5, 11.0, 6.9:1 |
+| Haze on Navy (chips), the lowest text pair | 6.0:1 |
+| White on Cerulean, on Deep cerulean | 4.9, 6.2:1 |
+| Sky, Sunlight on Midnight | 11.2, 11.6:1 |
+| Map tones on the Deep navy well: Ice, Haze, Cerulean, Azure | 14.2, 7.7, 3.9, 9.7:1 |
+| The same tones on Midnight (empty part of a cell, row swatches) | 12.6, 6.9, 3.4, 8.6:1 |
+| Neighbours in turn: Ice-Haze, Haze-Cerulean, Cerulean-Azure, Azure-Ice | 1.8, 2.0, 2.5, 1.5:1 |
+| Tones 2 apart: Ice-Cerulean, Haze-Azure (also differ in saturation) | 3.7, 1.3:1 |
 
 ## Layout
 
@@ -86,21 +93,25 @@ Defined in [docs/style.css](docs/style.css). Components use the roles, never raw
 
 - The model list is 1 panel with divider rows, never 1 card per model.
 - Setup is 4 collapsible cards; questions are collapsible rows in 1 card.
-- Section rules are 2 px ink lines; cards have a 2 px outline and no shadow.
+- Section rules and card outlines are 2 px Navy line; no shadows. Insets inside a card (inputs, code, the map frame) use the Deep navy well.
 
 ## Brand invariants
 
-- The brand is the text mark "Solarity AI". No logo, no mascot, no Greek clichés (columns, laurels).
-- Never pink or magenta.
-- Hugging Face yellow `#FFD21E` and Google Drive blue `#1A73E8` are third-party colors: use them only as the 2 end labels of the flow, never as Hermes' own color.
-- Orange `#FF5A1F` has 1 job: the action (primary button, link underline, step marker).
-- Real numbers only, from `docs/models.json` and the README. Days are `ceil(GB / 730)`.
+- Write "Solarity AI" (2 words); the legal name "Solarity AI LLC" only in the copyright line.
+- The sun mark is the kit's PNG, copied byte for byte into `docs/assets/`: never redrawn, recolored or cropped, with clear space of at least a quarter of its width. It sits in the header, under the hero buttons, in the footer and on the share card, always on navy.
+- No white or very light surface. White is only the text and tick on Cerulean. Cerulean is a fill, never a text color.
+- Sunlight `#FFD166` is the 1 warm accent: "your Google Drive." in the hero ("Google Drive." on the share card), the "fits" plan chip in the planner, and the error notice. Sun yellow `#FFCD07` belongs to the logo.
+- Never pink or magenta. The kit has no red or green, so success is Azure and an error is Sunlight, each with an icon and plain words.
+- Hugging Face yellow and Google Drive blue are third-party colors. Both are now an 8 px dot inside a Navy end label, never a fill: a yellow tab next to Sunlight would read as a second warm accent and as Hermes' own color.
+- Block tones are 4 different kit tones (Ice, Haze, Cerulean, Azure), so any 2 picked models differ even when the ones between them are unticked. The kit has 1 dark tone that holds 3:1 on navy (Cerulean; Deep cerulean is 2.8:1), so the light tones differ by lightness and saturation: the model number stays the second cue, and the hatch marks headroom.
+- Small caps labels (the hero eyebrow, form labels, table heads, footer column titles) are Manrope caps at .04em, at most 6 on a view.
+- Real numbers only, from `docs/models.json` and the README. Days are `ceil(GB / 730)`. No claims about Solarity AI beyond the kit.
 
 ## Do and don't
 
 | Do | Don't |
 |---|---|
-| Put muted or 14 px text on a solid panel | Put small grey text straight on the grid |
+| Keep a solid color under all text | Put body text on the glow or a gradient |
 | Use the 7 type roles (14, 16, 18, 20, 24, page, hero) | Add a one-off size such as 15 or 17 px |
 | Take every gap from 4, 8, 12, 16, 24, 32, 48, 64 px | Use 10, 20 or 28 px |
 | Keep targets 44 px on a phone, 24 px on desktop; pad inline links or make them a full row | Leave a bare text link as a tap target |
@@ -123,4 +134,5 @@ Every planner state has a fixture: `?state=typical` (the default: 10 frontier mo
 ## Taste
 
 - Owner picked Capacity map (2026-12-10).
+- Owner (2026-12-10): no white or very light pages; rich blended colors; lots of spacing; much more Solarity AI branding.
 - Cards keep their own height at 2560 px; a lone card never spans full width.
