@@ -215,7 +215,7 @@ Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <
 
 **Checks before a PR:** `python3 -m py_compile mirror.py`, `bash -n install.sh setup/*.sh`, and a PowerShell parse of `setup/*.ps1`.
 
-**Website (`docs/`, served by GitHub Pages at https://hermes.solarityai.com):** `index.html` + `style.css` + `planner.js` (vanilla JS), model data in `models.js` / `models.json` from `python3 scripts/build-models.py` (rerun after editing `queue.json`), share image `og.png` rendered from `design/og.html`, demo clip from `python3 scripts/make-demo.py`, ready-to-post launch texts in `docs/launch/`. Design tokens and rules: [DESIGN.md](DESIGN.md). Every planner state opens with `?state=typical|empty|sparse|dense|loading|error|long|success`.
+**Website (`docs/`, served by GitHub Pages at https://hermes.solarityai.com):** `index.html` + `style.css` + `planner.js` (vanilla JS), model data in `models.js` / `models.json` from `python3 scripts/build-models.py`, refreshed every Monday by the [Refresh model data](.github/workflows/refresh-models.yml) workflow (it opens and merges a pull request; rerun it from the Actions tab after editing `queue.json`), share image `og.png` rendered from `design/og.html`, demo clip from `python3 scripts/make-demo.py`, ready-to-post launch texts in `docs/launch/`. Design tokens and rules: [DESIGN.md](DESIGN.md). Every planner state opens with `?state=typical|empty|sparse|dense|loading|error|long|success`.
 
 ## License
 
