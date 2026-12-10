@@ -9,7 +9,7 @@ function Ok($t)  { Write-Host ""; Write-Host "  ✅ $t" -ForegroundColor Green }
 function Bad($t) { Write-Host ""; Write-Host "  ❌ $t" -ForegroundColor Red; Write-Host ""; exit 1 }
 
 Write-Host ""
-Write-Host "  charon-hf-to-drive: connect Google Drive" -ForegroundColor Cyan
+Write-Host "  Hermes: connect Google Drive" -ForegroundColor Cyan
 
 $R = (Get-Command rclone -ErrorAction SilentlyContinue).Source
 if (-not $R) { $R = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Rclone.Rclone*\*\rclone.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
