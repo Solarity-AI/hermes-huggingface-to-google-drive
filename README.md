@@ -1,8 +1,12 @@
-# charon-hf-to-drive
+# Hermes: Hugging Face → Google Drive
 
 Copy big open-weight AI models from Hugging Face straight into your own Google Drive. Nothing is saved on your PC, and it runs on a free Google Cloud VM.
 
 By [Solarity AI](https://github.com/Solarity-AI). MIT license.
+
+**Plan your archive (pick models, see TB, days and the Drive plan you need): https://hermes.solarityai.com**
+
+![Replay of the deploy script's real output, then STATUS.md 50 minutes later](docs/demo.gif)
 
 ## In 1 minute
 
@@ -70,7 +74,7 @@ Sizes were measured on Hugging Face on 2026-12-10. The `uncensored` group holds 
 | 19 | [chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized](https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized) | uncensored | 93.2 |
 | 20 | [ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8](https://huggingface.co/ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8) | uncensored | 166.9 |
 
-Frontier: 7,360 GB, about 10 days. Uncensored: 2,144 GB, about 3 days. Together: 9,505 GB, about 13 days.
+Frontier: 7,360 GB, 11 days. Uncensored: 2,144 GB, 3 days. Together: 9,505 GB, 14 days (at 730 GB a day, rounded up).
 
 **Check your free Drive space first.** All 20 need about 9.5 TB, which takes a 10 TB or larger Google One plan. With less space, delete lines from `queue.json` before step 4.
 
@@ -90,20 +94,20 @@ Then sign in and clone this repo:
 
 ```bash
 gcloud auth login
-git clone https://github.com/Solarity-AI/charon-hf-to-drive.git
-cd charon-hf-to-drive
+git clone https://github.com/Solarity-AI/hermes-huggingface-to-google-drive.git
+cd hermes-huggingface-to-google-drive
 ```
 
 ### 2. Create a Google Cloud project and your own sign-in app
 
 rclone's built-in sign-in app is shared by every rclone user, and Google often blocks it with `Error 403: rate_limit_exceeded`. Your own app is free and takes 3 minutes.
 
-1. Create a project at https://console.cloud.google.com/projectcreate. Name it `charon-hf-to-drive` and note its **Project ID**.
+1. Create a project at https://console.cloud.google.com/projectcreate. Name it `hermes-hf-to-drive` and note its **Project ID**.
 
 2. Start the free trial at https://console.cloud.google.com/freetrial. It needs a card but never charges it unless you click **Activate** to upgrade.
 
 3. Open `https://console.cloud.google.com/auth/overview?project=<PROJECT_ID>` and click **Get Started**:
-   - App name: `charon-hf-to-drive`
+   - App name: `Hermes HF to Drive`
    - User support email: your Gmail
    - Audience: **External** (the only choice for personal Gmail)
    - Contact email: your Gmail
@@ -111,7 +115,7 @@ rclone's built-in sign-in app is shared by every rclone user, and Google often b
 
 4. Open `https://console.cloud.google.com/auth/audience?project=<PROJECT_ID>`. Under **Test users**, click **Add users**, add your Gmail and click **Save**.
 
-5. Open `https://console.cloud.google.com/auth/clients/create?project=<PROJECT_ID>`. Set Application type to **Desktop app** and Name to `charon rclone`, click **Create**, then **Download JSON**. The file lands in Downloads as `client_secret_….json`.
+5. Open `https://console.cloud.google.com/auth/clients/create?project=<PROJECT_ID>`. Set Application type to **Desktop app** and Name to `Hermes rclone`, click **Create**, then **Download JSON**. The file lands in Downloads as `client_secret_….json`.
 
 6. Turn on the Drive API at `https://console.cloud.google.com/apis/library/drive.googleapis.com?project=<PROJECT_ID>` by clicking **Enable**.
 
@@ -145,7 +149,7 @@ powershell -ExecutionPolicy Bypass -File setup\deploy-gcp.ps1 -Project <PROJECT_
 bash setup/deploy-gcp.sh <PROJECT_ID>
 ```
 
-This creates the free VM `charon-hf-to-drive` (e2-micro, us-central1-a), copies the files and your Drive key to it, runs a dry run, and starts the hourly timer. It ends with `✅ Copying started`.
+This creates the free VM `hermes-hf-to-drive` (e2-micro, us-central1-a), copies the files and your Drive key to it, runs a dry run, and starts the hourly timer. It ends with `✅ Copying started`.
 
 ### Check progress
 
@@ -162,7 +166,7 @@ rclone cat "gdrive:HF Model Archive/STATUS.md"
 | Upload from the VM to Google Drive | $0 (traffic to Google services) |
 | The VM's external IPv4 address | $0.005 per hour (about $3.60 a month), paid by the Free Trial credit |
 
-The Free Trial lasts 90 days with $300 of credit and ends on its own; nothing is charged unless you click **Activate**. All 20 models finish in about 13 days.
+The Free Trial lasts 90 days with $300 of credit and ends on its own; nothing is charged unless you click **Activate**. All 20 models finish in about 14 days.
 
 Prefer your own hardware? Run step 3 with `connect-drive.sh` on any always-on Linux machine, then run `bash install.sh` there. Your home upload speed then sets the pace instead of Drive's daily limit.
 
@@ -170,9 +174,9 @@ Prefer your own hardware? Run step 3 with `connect-drive.sh` on any always-on Li
 
 Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <size>, "group": "<label>"}`; `gb` only feeds the progress table. Then rerun step 4 (it's safe to rerun).
 
-- **Only 1 group:** add `--group frontier` (or `uncensored`) after `mirror.py` in the `ExecStart` line of [systemd/charon-hf-to-drive.service](systemd/charon-hf-to-drive.service).
+- **Only 1 group:** add `--group frontier` (or `uncensored`) after `mirror.py` in the `ExecStart` line of [systemd/hermes-hf-to-drive.service](systemd/hermes-hf-to-drive.service).
 - **Gated models** (e.g. Llama): accept the terms on the model's Hugging Face page, then put a [read token](https://huggingface.co/settings/tokens) in `~/mirror/hf-token.txt` on the VM.
-- **Another Drive folder:** set `CHARON_DEST=gdrive:<folder>` in the service file.
+- **Another Drive folder:** set `HERMES_DEST=gdrive:<folder>` in the service file.
 
 ## Troubleshooting
 
@@ -188,7 +192,7 @@ Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <
 
 **Files on the VM:** `~/mirror/mirror.py`, `~/mirror/queue.json`, `~/mirror/state.json` (pinned commits, per-model status, the 48 h upload ledger), `~/mirror/lists/<owner>__<repo>.txt` (rclone `--files-from` lists), `~/mirror/logs/YYYY-MM-DD.log`, optional `~/mirror/hf-token.txt`.
 
-**Timer:** `charon-hf-to-drive.timer` runs `charon-hf-to-drive.service` hourly (`Persistent=true`). The service is a oneshot wrapped in `flock -n /tmp/charon-hf-to-drive.lock`, so runs never overlap.
+**Timer:** `hermes-hf-to-drive.timer` runs `hermes-hf-to-drive.service` hourly (`Persistent=true`). The service is a oneshot wrapped in `flock -n /tmp/hermes-hf-to-drive.lock`, so runs never overlap.
 
 **mirror.py flags:**
 
@@ -208,3 +212,5 @@ Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <
 **Verification:** `rclone hashsum sha256 <dest>` (Drive stores SHA-256; falls back to `--download`) compared with `lfs.sha256`; a repo is `verified` when every LFS hash matches and the bytes on Drive cover the manifest.
 
 **Checks before a PR:** `python3 -m py_compile mirror.py`, `bash -n install.sh setup/*.sh`, and a PowerShell parse of `setup/*.ps1`.
+
+**Website (`docs/`, served by GitHub Pages at https://hermes.solarityai.com):** `index.html` + `style.css` + `planner.js` (vanilla JS), model data in `models.js` / `models.json` from `python3 scripts/build-models.py` (rerun after editing `queue.json`), share image `og.png` rendered from `design/og.html`, demo clip from `python3 scripts/make-demo.py`, ready-to-post launch texts in `docs/launch/`. Design tokens and rules: [DESIGN.md](DESIGN.md). Every planner state opens with `?state=typical|empty|sparse|dense|loading|error|long|success`.

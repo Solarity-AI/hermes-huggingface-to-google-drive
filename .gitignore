@@ -6,3 +6,4 @@ rclone.conf
 hf-token.txt
 state.json
 logs/
+lint.json

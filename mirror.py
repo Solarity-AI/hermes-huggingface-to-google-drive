@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""charon-hf-to-drive: stream Hugging Face model repos into Google Drive with rclone.
+"""Hermes (hermes-huggingface-to-google-drive): stream Hugging Face model repos into Google Drive with rclone.
 
 No model data touches local disk: rclone streams each file from Hugging Face to Drive.
 Keeps uploads under a rolling 24 h budget (Drive allows 750 GB per user per day),
@@ -20,11 +20,11 @@ QUEUE = HOME / "queue.json"
 STATE = HOME / "state.json"
 LISTS = HOME / "lists"
 LOGS = HOME / "logs"
-ROOT = os.environ.get("CHARON_DEST", "gdrive:HF Model Archive")  # rclone remote:folder
+ROOT = os.environ.get("HERMES_DEST", "gdrive:HF Model Archive")  # rclone remote:folder
 GB = 10**9
 _tok_file = HOME / "hf-token.txt"
 HF_TOKEN = os.environ.get("HF_TOKEN") or (_tok_file.read_text().strip() if _tok_file.exists() else "")
-UA = {"User-Agent": "charon-hf-to-drive/1.0"}
+UA = {"User-Agent": "hermes-hf-to-drive/1.0"}
 if HF_TOKEN:  # only needed for gated repos (accept their terms on the model page first)
     UA["Authorization"] = f"Bearer {HF_TOKEN}"
 
@@ -214,6 +214,9 @@ def main():
         subprocess.run(["rclone", "rcat", f"{dest}/_source.json"], input=json.dumps(src, indent=1), text=True)
         m["status"] = "in_progress"
         before = drive_bytes(dest)
+        if not a.pilot:  # show the current model while a long copy runs (a run can last most of a day)
+            m["bytes_done"] = before
+            write_status(queue, state, f"⏳ Copying {entry['repo']} now.")
         log(f"copying {entry['repo']}@{m['sha'][:10]}, budget {budget/GB:.0f} GB, method {a.method}")
         rc, dest, sent_files = copy_repo(entry, m, files, budget, a.method, bool(a.pilot))
         after = drive_bytes(dest)

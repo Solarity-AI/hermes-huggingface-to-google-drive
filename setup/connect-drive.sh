@@ -9,7 +9,7 @@
 set -euo pipefail
 ok()  { printf '\n  \033[32m✅ %s\033[0m\n' "$1"; }
 bad() { printf '\n  \033[31m❌ %s\033[0m\n\n' "$1"; exit 1; }
-printf '\n  \033[36mcharon-hf-to-drive: connect Google Drive\033[0m\n'
+printf '\n  \033[36mHermes: connect Google Drive\033[0m\n'
 
 command -v rclone >/dev/null || bad "rclone is not installed. macOS: brew install rclone · Linux: curl https://rclone.org/install.sh | sudo bash"
 command -v python3 >/dev/null || bad "python3 is not installed."
