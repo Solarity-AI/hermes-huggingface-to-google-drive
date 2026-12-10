@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
+#
+# Weekly refresh of the landing page's model data (docs/models.json and docs/models.js).
+# Reads sizes, likes, downloads and licenses from the Hugging Face API for every repo in queue.json,
+# checks the result, then opens a pull request and merges it so GitHub Pages republishes the planner.
+name: Refresh model data
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays 11:17 UTC (05:17 Dallas time in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-models
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read model data from Hugging Face
+        run: python3 scripts/build-models.py
+
+      - name: Check the new data before publishing
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          queue = json.load(open("queue.json", encoding="utf-8"))
+          doc = json.load(open("docs/models.json", encoding="utf-8"))
+          models = doc["models"]
+          problems = []
+          if len(models) != len(queue):
+              problems.append(f"{len(models)} models in models.json, {len(queue)} in queue.json")
+          problems += [f"{m['repo']}: size {m['gb']} GB" for m in models if not m["gb"] > 0]
+          if problems:
+              print("::error::Model data looks wrong, nothing published: " + "; ".join(problems))
+              sys.exit(1)
+          print(f"OK: {len(models)} models, {sum(m['gb'] for m in models):,.1f} GB, updated {doc['updated']}")
+          EOF
+
+      - name: Open and merge a pull request with the new data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- docs/models.json docs/models.js; then
+            echo "No change in model data."
+            exit 0
+          fi
+          day=$(date -u +%Y-%m-%d)
+          branch="chore/model-data-$day"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add docs/models.json docs/models.js
+          git commit -m "Refresh model data from Hugging Face ($day)"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Refresh model data from Hugging Face ($day)" \
+            --body "Weekly refresh by the Refresh model data workflow: sizes, likes, downloads and licenses for every model in queue.json. Checked before publishing: model count equals queue.json and every size is above 0 GB."
+          gh pr merge "$branch" --squash --delete-branch
