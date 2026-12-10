@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 """make-demo.py: render docs/demo.gif (and docs/demo.mp4 when a full ffmpeg with libx264 is on PATH or given) — a terminal replay of the
 deploy script's real output followed by STATUS.md from a real run on 2026-12-10.
 

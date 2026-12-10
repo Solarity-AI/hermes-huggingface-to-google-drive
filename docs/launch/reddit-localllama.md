@@ -22,6 +22,6 @@ The default queue is 20 models, 9.5 TB: 10 frontier releases (Kimi-K3.1-Pro, Hy4
 
 Pick your own models on the page and download your queue: https://hermes.solarityai.com
 
-Code (MIT): https://github.com/Solarity-AI/hermes-huggingface-to-google-drive
+Code: https://github.com/Solarity-AI/hermes-huggingface-to-google-drive
 
 Setup takes about 20 minutes. Happy to answer questions, and PRs welcome.

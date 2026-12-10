@@ -1,8 +1,10 @@
+<p align="center"><a href="https://solarityai.com"><img src="docs/assets/solarity-ai-logo.png" alt="Solarity AI" height="44"></a></p>
+
 # Hermes: Hugging Face → Google Drive
 
 Copy big open-weight AI models from Hugging Face straight into your own Google Drive. Nothing is saved on your PC, and it runs on a free Google Cloud VM.
 
-By [Solarity AI](https://github.com/Solarity-AI). MIT license.
+By [Solarity AI](https://solarityai.com). Free to use under the [Solarity AI Use License](#license).
 
 **Plan your archive (pick models, see TB, days and the Drive plan you need): https://hermes.solarityai.com**
 
@@ -214,3 +216,13 @@ Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <
 **Checks before a PR:** `python3 -m py_compile mirror.py`, `bash -n install.sh setup/*.sh`, and a PowerShell parse of `setup/*.ps1`.
 
 **Website (`docs/`, served by GitHub Pages at https://hermes.solarityai.com):** `index.html` + `style.css` + `planner.js` (vanilla JS), model data in `models.js` / `models.json` from `python3 scripts/build-models.py` (rerun after editing `queue.json`), share image `og.png` rendered from `design/og.html`, demo clip from `python3 scripts/make-demo.py`, ready-to-post launch texts in `docs/launch/`. Design tokens and rules: [DESIGN.md](DESIGN.md). Every planner state opens with `?state=typical|empty|sparse|dense|loading|error|long|success`.
+
+## License
+
+Free to download and use, personally or inside your organization, under the [Solarity AI Use License](LICENSE). Selling, redistributing or publishing modified versions needs written permission from Solarity AI LLC.
+
+The models it copies are not part of this repository: each keeps its own license, set by its owner on Hugging Face.
+
+---
+Made by [Solarity AI](https://solarityai.com) · Always Better.
+© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the [Solarity AI Use License](LICENSE); see [TRADEMARKS.md](TRADEMARKS.md).

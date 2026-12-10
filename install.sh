@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 # install.sh: run on the Linux machine that does the copying (the free Google Cloud VM, or any always-on Linux box).
 # Installs rclone if missing, copies the copier to ~/mirror, checks Hugging Face and Drive, then starts the hourly timer.
 # Needs an rclone remote named "gdrive" first (setup/deploy-gcp.* copies yours; or run setup/connect-drive.sh here).

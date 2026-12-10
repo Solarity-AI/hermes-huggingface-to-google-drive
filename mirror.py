@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 """Hermes (hermes-huggingface-to-google-drive): stream Hugging Face model repos into Google Drive with rclone.
 
 No model data touches local disk: rclone streams each file from Hugging Face to Drive.

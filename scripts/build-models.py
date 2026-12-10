@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 """build-models.py: refresh docs/models.json and docs/models.js (the landing page's model data) from queue.json and the Hugging Face API.
 
 For each repo in queue.json it reads https://huggingface.co/api/models/<repo>?blobs=true and records the size

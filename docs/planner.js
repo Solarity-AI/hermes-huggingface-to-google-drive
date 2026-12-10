@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> */
+/* SPDX-License-Identifier: LicenseRef-Solarity-AI-Use */
 /* Hermes archive planner. Data: models.js (window.HERMES_MODELS), never fetched. Fixtures: ?state=<name>; selection: ?m=1,2,5 */
 (function(){
 'use strict';

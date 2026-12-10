@@ -32,7 +32,7 @@ Pick your models on the page: it shows the TB, the days, and the Drive plan you 
 Default: 10 frontier releases + 10 uncensored fine-tunes (opt-in).
 
 **5/5**
-MIT licensed, by Solarity AI.
+Free to use, by Solarity AI.
 
 Code: https://github.com/Solarity-AI/hermes-huggingface-to-google-drive
 

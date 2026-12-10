@@ -18,7 +18,7 @@ Hermes streams model files from Hugging Face straight into your own Google Drive
 The default list is 20 models, 9.5 TB, about 14 days, $0 on the Google Cloud Free Trial.
 
 Plan your own archive: https://hermes.solarityai.com
-Code (MIT): https://github.com/Solarity-AI/hermes-huggingface-to-google-drive
+Code: https://github.com/Solarity-AI/hermes-huggingface-to-google-drive
 
 If you work with open models, I'd love your feedback.
 

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you reference this software, please cite it as below."
+title: "Hermes: Hugging Face to Google Drive"
+type: software
+authors:
+  - name: "Solarity AI LLC"
+    website: "https://solarityai.com"
+repository-code: "https://github.com/Solarity-AI/hermes-huggingface-to-google-drive"
+url: "https://solarityai.com"
+license-url: "https://github.com/Solarity-AI/hermes-huggingface-to-google-drive/blob/main/LICENSE"

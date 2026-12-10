@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 # deploy-gcp.sh (macOS / Linux): creates the free Google Cloud VM (e2-micro, us-central1) if it doesn't exist,
 # copies this repo and your rclone "gdrive" remote to it, then runs install.sh there to start hourly copying.
 # Needs: gcloud (signed in), rclone with the "gdrive" remote from setup/connect-drive.sh.
