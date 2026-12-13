@@ -2,6 +2,10 @@
 
 # Hermes: Hugging Face → Google Drive
 
+<!-- solarity-loc:start -->
+![~2,000 lines of code](.github/badges/lines-of-code.svg)
+<!-- solarity-loc:end -->
+
 Copy big open-weight AI models from Hugging Face straight into your own Google Drive. Nothing is saved on your PC, and it runs on a free Google Cloud VM.
 
 By [Solarity AI](https://solarityai.com). Free to use under the [Solarity AI Use License](#license).
