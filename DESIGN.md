@@ -136,3 +136,4 @@ Every planner state has a fixture: `?state=typical` (the default: 10 frontier mo
 - Owner picked Capacity map (2026-12-10).
 - Owner (2026-12-10): no white or very light pages; rich blended colors; lots of spacing; much more Solarity AI branding.
 - Cards keep their own height at 2560 px; a lone card never spans full width.
+- Data pages: a page whose list or table can grow past about 20 items ships with every data operation that fits its data: search, filters, sorting, grouping, paging or "show more", a count ("12 of 340"), bulk actions and filter state kept in the address; check this whenever such a page is built or changed.
