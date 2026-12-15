@@ -24,45 +24,50 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      # Pinned to full commit SHA (v7.0.1, Node 24) to avoid mutable tags and Node 20 deprecation warnings.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Read model data from Hugging Face
         run: python3 scripts/build-models.py
 
       - name: Check the new data before publishing
         run: |
-          python3 - <<'EOF'
-          import json, sys
-          queue = json.load(open("queue.json", encoding="utf-8"))
-          doc = json.load(open("docs/models.json", encoding="utf-8"))
-          models = doc["models"]
-          problems = []
-          if len(models) != len(queue):
-              problems.append(f"{len(models)} models in models.json, {len(queue)} in queue.json")
-          problems += [f"{m['repo']}: size {m['gb']} GB" for m in models if not m["gb"] > 0]
-          if problems:
-              print("::error::Model data looks wrong, nothing published: " + "; ".join(problems))
-              sys.exit(1)
-          print(f"OK: {len(models)} models, {sum(m['gb'] for m in models):,.1f} GB, updated {doc['updated']}")
-          EOF
+          python3 scripts/build-models.py --check
+          python3 -m unittest -v scripts/test_refresh_models.py
 
       - name: Open and merge a pull request with the new data
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          day=$(date -u +%Y-%m-%d)
+          summary=$(python3 scripts/build-models.py --check)
           if git diff --quiet -- docs/models.json docs/models.js; then
             echo "No change in model data."
+            {
+              echo "### Refresh model data ($day)"
+              echo ""
+              echo "- Result: no change in model data"
+              echo "- Check: $summary"
+              echo "- Run: $RUN_URL"
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          day=$(date -u +%Y-%m-%d)
-          branch="chore/model-data-$day"
+          branch="chore/model-data-$day-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add docs/models.json docs/models.js
           git commit -m "Refresh model data from Hugging Face ($day)"
           git push -u origin "$branch"
-          gh pr create --base main --head "$branch" \
+          pr_url=$(gh pr create --base main --head "$branch" \
             --title "Refresh model data from Hugging Face ($day)" \
-            --body "Weekly refresh by the Refresh model data workflow: sizes, likes, downloads and licenses for every model in queue.json. Checked before publishing: model count equals queue.json and every size is above 0 GB."
-          gh pr merge "$branch" --squash --delete-branch
+            --body "Weekly refresh by the Refresh model data workflow: sizes, likes, downloads and licenses for every model in queue.json. Checked before publishing: docs/models.json and docs/models.js match queue.json and every size is above 0 GB. Run: $RUN_URL")
+          gh pr merge "$pr_url" --squash --delete-branch
+          {
+            echo "### Refresh model data ($day)"
+            echo ""
+            echo "- Result: published $pr_url"
+            echo "- Check: $summary"
+            echo "- Run: $RUN_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
