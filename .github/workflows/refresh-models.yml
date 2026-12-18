@@ -34,6 +34,7 @@ jobs:
         run: |
           python3 scripts/build-models.py --check
           python3 -m unittest -v scripts/test_refresh_models.py
+          python3 -m unittest discover -s tests -v
 
       - name: Open and merge a pull request with the new data
         env:

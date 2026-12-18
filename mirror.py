@@ -233,7 +233,8 @@ def main():
         if rc == 0:
             bad = verify(dest, sent_files)
             want = sum(f["size"] for f in sent_files)
-            if not bad and after >= want - 10**6:
+            tolerance = min(10**6, want // 100)
+            if not bad and after >= want - tolerance:
                 if not a.pilot:
                     m["status"] = "verified"
                 log(f"{entry['repo']}: SHA-256 OK for {sum(1 for f in sent_files if f['sha256'])} files")
@@ -241,9 +242,12 @@ def main():
                 log(f"{entry['repo']}: SHA-256 mismatch {bad[:5]}; deleting those for re-copy")
                 for path in bad:
                     rclone(["deletefile", f"{dest}/{path}"])
+                m["status"] = "in_progress"
+                note = f"❌ SHA-256 mismatch on {entry['repo']} ({len(bad)} file(s) deleted for re-copy)."
                 save_state(state)
-                if a.pilot:
-                    return 2
+                if not a.pilot:
+                    write_status(queue, state, note)
+                return 2
             save_state(state)
             if a.pilot:
                 return 0
@@ -251,7 +255,8 @@ def main():
         if rc == 8:
             note = "⏸ Daily budget reached; resumes automatically."
             break
-        logtxt = (LOGS / f"{time.strftime('%Y-%m-%d')}.log").read_text(errors="ignore")[-20000:]
+        logfile = LOGS / f"{time.strftime('%Y-%m-%d')}.log"
+        logtxt = logfile.read_text(errors="ignore")[-20000:] if logfile.exists() else ""
         if rc == 7 and ("uploadLimitExceeded" in logtxt or "userRateLimitExceeded" in logtxt
                         or "upload limit" in logtxt.lower()):
             state["blocked_until"] = time.time() + 3600
