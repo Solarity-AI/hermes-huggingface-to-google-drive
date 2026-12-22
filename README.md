@@ -2,6 +2,8 @@
 
 # Hermes: Hugging Face → Google Drive
 
+**Live demo:** https://hermes.solarityai.com
+
 <!-- solarity-loc:start -->
 ![~2,000 lines of code](.github/badges/lines-of-code.svg)
 <!-- solarity-loc:end -->
@@ -13,6 +15,16 @@ By [Solarity AI](https://solarityai.com). Free to use under the [Solarity AI Use
 **Plan your archive (pick models, see TB, days and the Drive plan you need): https://hermes.solarityai.com**
 
 ![Replay of the deploy script's real output, then STATUS.md 50 minutes later](docs/demo.gif)
+
+## Try it with 1 command
+
+```bash
+./start.sh
+```
+
+On a fresh clone it tests the copier with made-up files, checks the model list and opens the planner at http://127.0.0.1:8000/. It needs only Python 3.9 or later: no Google account, and nothing is copied. For the real copy, follow [Setup](#setup).
+
+[What is proven, and what is not](docs/what-is-proven.md): each claim with its test or source.
 
 ## In 1 minute
 
@@ -30,7 +42,7 @@ flowchart LR
 | Your PC's disk used | 0 GB: files stream from Hugging Face to Drive |
 | Speed | Drive's limit: 750 GB per Google account per day |
 | Cost | $0 on the Google Cloud Free Trial (see [Cost](#cost)) |
-| Your time | About 20 min of setup, then it runs on its own |
+| Your time | A one-time setup, then it runs on its own |
 
 ## How it works
 
@@ -84,7 +96,7 @@ Frontier: 7,360 GB, 11 days. Uncensored: 2,144 GB, 3 days. Together: 9,505 GB, 1
 
 **Check your free Drive space first.** All 20 need about 9.5 TB, which takes a 10 TB or larger Google One plan. With less space, delete lines from `queue.json` before step 4.
 
-## Setup (about 20 min)
+## Setup
 
 You need a Google account with enough Drive space, and a Windows, macOS or Linux PC for the one-time setup.
 
@@ -106,7 +118,7 @@ cd hermes-huggingface-to-google-drive
 
 ### 2. Create a Google Cloud project and your own sign-in app
 
-rclone's built-in sign-in app is shared by every rclone user, and Google often blocks it with `Error 403: rate_limit_exceeded`. Your own app is free and takes 3 minutes.
+rclone's built-in sign-in app is shared by every rclone user, and Google often blocks it with `Error 403: rate_limit_exceeded`. Your own app is free.
 
 1. Create a project at https://console.cloud.google.com/projectcreate. Name it `hermes-hf-to-drive` and note its **Project ID**.
 
@@ -172,7 +184,7 @@ rclone cat "gdrive:HF Model Archive/STATUS.md"
 | Upload from the VM to Google Drive | $0 (traffic to Google services) |
 | The VM's external IPv4 address | $0.005 per hour (about $3.60 a month), paid by the Free Trial credit |
 
-The Free Trial lasts 90 days with $300 of credit and ends on its own; nothing is charged unless you click **Activate**. All 20 models finish in about 14 days.
+The Free Trial lasts 90 days with $300 of credit and ends on its own; nothing is charged unless you click **Activate**. At 730 GB a day, all 20 models would take about 14 days.
 
 Prefer your own hardware? Run step 3 with `connect-drive.sh` on any always-on Linux machine, then run `bash install.sh` there. Your home upload speed then sets the pace instead of Drive's daily limit.
 

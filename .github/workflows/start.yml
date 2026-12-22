@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
+# Runs the README's 1-command start when a file it uses changes.
+name: start
+on:
+  pull_request:
+    paths: ["start.sh", "mirror.py", "tests/**", "scripts/build-models.py", "docs/*.html", "docs/*.js", "docs/*.json", "docs/*.css", ".github/workflows/start.yml"]
+permissions:
+  contents: read
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 1-command start
+        run: ./start.sh --check
