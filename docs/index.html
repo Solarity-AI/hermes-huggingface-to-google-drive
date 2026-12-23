@@ -5,12 +5,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hermes: copy Hugging Face models to your Google Drive, free</title>
+<title>Hermes: copy Hugging Face models to your Google Drive</title>
 <meta name="description" content="Hermes copies big open-weight AI models from Hugging Face straight into your Google Drive on a free Google Cloud VM. Plan the TB, days and Drive plan.">
 <link rel="canonical" href="https://hermes.solarityai.com/">
 <meta name="theme-color" content="#0D1120">
-<meta property="og:title" content="Hermes: copy Hugging Face models to your Google Drive, free">
-<meta property="og:description" content="Copy 9.5 TB of open AI models into your own Google Drive. Free, nothing stored on your PC, up to 730 GB a day. Plan your archive first.">
+<meta property="og:title" content="Hermes: copy Hugging Face models to your Google Drive">
+<meta property="og:description" content="Copy open AI models into your own Google Drive. Nothing is stored on your PC. Plan your archive first.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hermes.solarityai.com/">
 <meta property="og:site_name" content="Hermes">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hermes: copy 9.5 TB of AI models to your Google Drive. A diagram shows Hugging Face, a free VM and a Google Drive capacity map.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hermes: copy Hugging Face models to your Google Drive, free">
-<meta name="twitter:description" content="Copy 9.5 TB of open AI models into your own Google Drive. Free, nothing stored on your PC, up to 730 GB a day.">
+<meta name="twitter:title" content="Hermes: copy Hugging Face models to your Google Drive">
+<meta name="twitter:description" content="Copy open AI models into your own Google Drive. Nothing is stored on your PC.">
 <meta name="twitter:image" content="https://hermes.solarityai.com/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/solarity-sun-mark-64.png">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/solarity-sun-mark-on-navy-192.png">
@@ -86,8 +86,8 @@
       <p class="lede">Hermes runs on a free Google Cloud VM and streams every file to your own Drive. Nothing is stored on your PC.</p>
       <ul class="card facts">
         <li><b>20 models</b><span>curated, 9,504.7 GB in total</span></li>
-        <li><b>730 GB a day</b><span>what Drive accepts, so about 14 days</span></li>
-        <li><b>$0</b><span>on the Google Cloud Free Trial</span></li>
+        <li><b>730 GB a day</b><span>the daily budget; Drive accepts 750 GB</span></li>
+        <li><b>$0</b><span>expected on Google's Free Trial</span></li>
         <li><b>0 GB</b><span>of your PC's disk used</span></li>
       </ul>
       <div class="cta">
@@ -97,7 +97,7 @@
       <p class="madeby"><img src="assets/solarity-sun-mark-64.png" alt="" width="32" height="32"><span>Made by <a href="https://solarityai.com" rel="noopener">Solarity AI</a>. Free to use, and every line of the code is open to read.</span></p>
     </div>
 
-    <div class="flow" role="img" aria-label="Flow diagram: 20 models on Hugging Face stream through a small free Google Cloud VM into your Google Drive, up to 730 GB a day. Your PC is only used for the one-time setup.">
+    <div class="flow" role="img" aria-label="Flow diagram: 20 models on Hugging Face stream through a small free Google Cloud VM into your Google Drive, with a budget of 730 GB a day. Your PC is only used for the one-time setup.">
       <div class="node node-hf">
         <span class="tab tab-hf">Hugging Face</span>
         <p class="node-t">20 models</p>
@@ -110,7 +110,7 @@
         <p class="node-t">e2-micro</p>
         <p class="node-s">rclone, runs every hour</p>
       </div>
-      <div class="wire"><span class="wire-l">up to 730 GB a day</span><i class="wire-line"></i></div>
+      <div class="wire"><span class="wire-l">730 GB a day budget</span><i class="wire-line"></i></div>
       <div class="node node-drive">
         <span class="tab tab-drive">Your Google Drive</span>
         <p class="node-t mono">HF Model Archive/</p>
@@ -139,7 +139,7 @@
             <li>
               <span class="leg">VM <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg> Drive</span>
               <h3>Resumes every hour</h3>
-              <p>Drive accepts 750 GB of uploads per account per day. Hermes stops at 730 GB and an hourly timer picks the copy up again.</p>
+              <p>Drive accepts 750 GB of uploads per account per day. Hermes plans for 730 GB, and an hourly timer picks the copy up again.</p>
               <div class="budget" role="img" aria-label="Daily budget bar: 730 of Drive's 750 GB used, 20 GB left free.">
                 <div class="budget-bar"><i></i><u></u></div>
                 <p>730 GB copied, 20 GB left free</p>
@@ -318,7 +318,7 @@ cd hermes-huggingface-to-google-drive</code></pre><button class="copy" type="but
       <section class="sec" id="cost" aria-labelledby="h-cost">
         <div class="sec-h">
           <h2 id="h-cost">What it costs</h2>
-          <p>$0 on the Google Cloud Free Trial.</p>
+          <p>$0 expected on the Google Cloud Free Trial, from Google's prices. No bill is published yet.</p>
         </div>
         <div class="sec-b">
           <div class="card cost">
