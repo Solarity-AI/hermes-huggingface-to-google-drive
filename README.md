@@ -31,7 +31,7 @@ On a fresh clone it tests the copier with made-up files, checks the model list a
 ```mermaid
 flowchart LR
   HF[Hugging Face<br/>model files] -- stream, no disk --> VM[Free Google Cloud VM<br/>e2-micro + rclone<br/>runs every hour]
-  VM -- up to 730 GB per day --> GD[Your Google Drive<br/>HF Model Archive/]
+  VM -- budget of 730 GB per day --> GD[Your Google Drive<br/>HF Model Archive/]
   PC[Your PC] -. one-time setup .-> VM
 ```
 
@@ -41,7 +41,7 @@ flowchart LR
 | Where it goes | `HF Model Archive/` in your Google Drive |
 | Your PC's disk used | 0 GB: files stream from Hugging Face to Drive |
 | Speed | Drive's limit: 750 GB per Google account per day |
-| Cost | $0 on the Google Cloud Free Trial (see [Cost](#cost)) |
+| Cost | $0 expected on the Google Cloud Free Trial, from Google's prices (see [Cost](#cost)); no bill is published yet |
 | Your time | A one-time setup, then it runs on its own |
 
 ## How it works
@@ -52,7 +52,7 @@ flowchart LR
 
 3. **Streaming copy:** `rclone` reads each file over HTTPS from `huggingface.co/<repo>/resolve/<commit>/` and uploads it to Drive in 64 MB chunks. Nothing is written to the VM's disk.
 
-4. **Daily limit:** Google Drive accepts 750 GB of uploads per account per day. The copier keeps a rolling 24 h total and stops at 730 GB. An hourly timer resumes it, so the copy never trips Google's lockout.
+4. **Daily limit:** Google Drive accepts 750 GB of uploads per account per day. The copier counts what it uploaded in the last 24 hours and plans for 730 GB: an hourly run starts nothing new once that is used up. If Drive's own limit comes first, the copy stops and a later run continues.
 
 5. **Verification:** after a repo finishes, every large file's SHA-256 on Drive is checked against the hash Hugging Face publishes. A mismatched file is deleted and copied again on the next run.
 
@@ -216,7 +216,7 @@ Edit [queue.json](queue.json). Each entry is `{"repo": "<owner>/<name>", "gb": <
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--budget-gb` | 730 | Rolling 24 h upload cap |
+| `--budget-gb` | 730 | Rolling 24 h upload budget |
 | `--method` | `http` | `http` = `rclone copy :http: --files-from --no-traverse` (4 parallel); `copyurl` = 1 file at a time |
 | `--group` | none | Copy only queue entries with this group |
 | `--pilot <repo>` | none | Copy the small files + first large file of 1 repo, verify, exit |
