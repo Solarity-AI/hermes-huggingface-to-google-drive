@@ -150,6 +150,11 @@ class ResumeTransferTests(unittest.TestCase):
             self.assertEqual(storage.copy_calls, ["part-1.gguf", "part-2.gguf"])
             state1 = json.loads((home / "state.json").read_text(encoding="utf-8"))
             self.assertEqual(state1["models"][repo]["status"], "in_progress")
+            first = state1["models"][repo]
+            self.assertEqual(first["report"]["actual"], 4096)
+            self.assertEqual(first["report"]["expected"], 12288)
+            self.assertGreater(first["transferred_at"], 0)
+            self.assertNotIn("checked_at", first["report"])
 
             rc2 = self._run_mirror(
                 home, storage, manifest_payload, ["--method", "copyurl"]
@@ -165,6 +170,9 @@ class ResumeTransferTests(unittest.TestCase):
             self.assertEqual(dest_map, blobs)
             state2 = json.loads((home / "state.json").read_text(encoding="utf-8"))
             self.assertEqual(state2["models"][repo]["status"], "verified")
+            last = state2["models"][repo]
+            self.assertEqual(last["report"]["actual"], 12288)
+            self.assertGreaterEqual(last["report"]["checked_at"], last["transferred_at"])
 
     def test_mismatched_digest_hard_fails_and_deletes_corrupt_file(self):
         blobs = {

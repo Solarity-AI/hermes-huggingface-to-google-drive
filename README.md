@@ -56,7 +56,7 @@ flowchart LR
 
 5. **Verification:** after a repo finishes, every large file's SHA-256 on Drive is checked against the hash Hugging Face publishes. A mismatched file is deleted and copied again on the next run.
 
-6. **Records:** each model folder gets `_source.json` (repo, commit, license, file list and hashes). The archive root gets `STATUS.md`, a progress table updated every run.
+6. **Records:** each model folder gets `_source.json` (repo, commit, license, file list and hashes). The archive root gets `STATUS.md`, a progress table updated every run. The plan in GB is a queue estimate. Pinned bytes come from the exact revision and Drive bytes exclude the generated manifest. For completed models, Hermes checks paths, sizes and source SHA-256 values using Drive metadata once per day. A report refresh does not advance the last successful checksum time. Older state shows `unknown` until an observation exists. The transfer time records a measured increase in payload size. Reporting discrepancies do not trigger a re-copy.
 
 | Piece | Runs on | Job |
 |---|---|---|

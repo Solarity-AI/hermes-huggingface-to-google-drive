@@ -153,16 +153,80 @@ def copy_repo(entry, m, files, budget_left, method, pilot):
     return 0, dest, files
 
 
+def payload_report(dest, files):
+    """Read Drive metadata only. Keep reporting independent of copy and repair decisions."""
+    expected = {f["path"]: f for f in files}
+    report = {"expected": sum(f["size"] for f in files), "result": "unavailable"}
+    if len(expected) != len(files) or not files or "_source.json" in expected:
+        return report
+    try:
+        p = rclone(["lsjson", "-R", "--files-only", "--hash", "--hash-type", "sha256", dest])
+        if p.returncode:
+            return report
+        listing = json.loads(p.stdout)
+        if not isinstance(listing, list):
+            return report
+        items = [o for o in listing if o["Path"] != "_source.json"]
+        actual = {o["Path"]: o for o in items}
+        if len(items) != len(actual) or any(type(o["Size"]) is not int or o["Size"] < 0 for o in items):
+            return report
+        report["actual"] = sum(o["Size"] for o in items)
+        report["observed_at"] = time.time()
+        if set(actual) != set(expected) or any(actual[k]["Size"] != f["size"] for k, f in expected.items()):
+            report["result"] = "check paths or sizes"
+            return report
+        count = 0
+        for k, f in expected.items():
+            if f["sha256"]:
+                values = actual[k].get("Hashes") or {}
+                digest = values.get("sha256") or values.get("SHA-256")
+                if not digest:
+                    report["result"] = "checksum unavailable"
+                    return report
+                if digest.lower() != f["sha256"].lower():
+                    report["result"] = "check checksum"
+                    return report
+                count += 1
+        report["result"] = f"matched ({count} SHA-256)" if count else "sizes only"
+        if count:
+            report["checked_at"] = report["observed_at"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        # A failed listing must never turn into a zero-byte reading or trigger a re-copy.
+        return report
+    return report
+
+
+def refresh_report(m, dest, files):
+    report = payload_report(dest, files)
+    report["sha"] = m["sha"]
+    old = m.get("report", {})
+    if old.get("sha") == m["sha"] and old.get("checked_at") and "checked_at" not in report:
+        report["checked_at"] = old["checked_at"]
+    m["report"] = report
+
+
+def status_time(value):
+    return time.strftime("%Y-%m-%d %H:%M %Z", time.localtime(value)) if value is not None else "unknown"
+
+
 def write_status(queue, state, note):
-    rows = ["| # | Model | State |", "|---|---|---|"]
+    rows = ["| # | Model | Copier | Plan (GB) | Pinned bytes | Drive bytes | Comparison | Observed | Last transfer observed | Last SHA-256 match |",
+            "|---|---|---|---:|---:|---:|---|---|---|---|"]
     for i, e in enumerate(queue, 1):
         m = state["models"].get(e["repo"], {})
         st = m.get("status", "queued")
-        icon = {"verified": "✅ verified", "in_progress": "⏳ copying", "queued": "⏸ queued"}.get(st, st)
-        done = m.get("bytes_done", 0) / GB
-        rows.append(f"| {i} | {e['repo']} | {icon} · {done:,.0f} of {e.get('gb', 0):,.0f} GB |")
-    body = (f"# HF Model Archive status\n\nUpdated {time.strftime('%Y-%m-%d %H:%M %Z')}\n\n"
-            f"Uploaded in the last 24 h: {used_last_24h(state)/GB:,.0f} GB\n\n{note}\n\n" + "\n".join(rows) + "\n")
+        r = m.get("report", {})
+        if r.get("sha") != m.get("sha"):
+            r = {}
+        rows.append(f"| {i} | {e['repo']} | {st} | {e.get('gb', 'unknown')} | "
+                    f"{r.get('expected', 'unknown')} | {r.get('actual', 'unknown')} | "
+                    f"{r.get('result', 'unchecked')} | {status_time(r.get('observed_at'))} | "
+                    f"{status_time(m.get('transferred_at'))} | {status_time(r.get('checked_at'))} |")
+    body = (f"# HF Model Archive status\n\nUpdated {status_time(time.time())}\n\n"
+            f"Uploaded in the last 24 h: {used_last_24h(state)/GB:,.0f} GB\n\n{note}\n\n"
+            "Plan is an estimate. Pinned and Drive bytes exclude the generated _source.json. "
+            "Copier records the last transfer state. Comparison checks paths, sizes and available source hashes. "
+            "Unknown means no measurement was recorded.\n\n" + "\n".join(rows) + "\n")
     subprocess.run(["rclone", "rcat", f"{ROOT}/STATUS.md"], input=body, text=True)
 
 
@@ -204,10 +268,15 @@ def main():
     note = "⏳ Copying."
     for entry in queue:
         m, files, lic = manifest(entry, state)
-        if m["status"] == "verified" and not a.pilot:
-            continue
         slug = entry["repo"].replace("/", "__")
         dest = f"{ROOT}/{slug}"
+        if m["status"] == "verified" and not a.pilot:
+            # Populate old state on first run, then reuse the dated reading for up to a day.
+            report = m.get("report", {})
+            if not a.dry_run and (report.get("sha") != m["sha"]
+                                  or time.time() - report.get("observed_at", 0) >= 86400):
+                refresh_report(m, dest, files)
+            continue
         src = {"repo": entry["repo"], "commit": m["sha"], "license": lic,
                "captured": time.strftime("%Y-%m-%d %H:%M"), "files": files}
         if a.dry_run:
@@ -218,6 +287,7 @@ def main():
         before = drive_bytes(dest)
         if not a.pilot:  # show the current model while a long copy runs (a run can last most of a day)
             m["bytes_done"] = before
+            refresh_report(m, dest, files)
             write_status(queue, state, f"⏳ Copying {entry['repo']} now.")
         log(f"copying {entry['repo']}@{m['sha'][:10]}, budget {budget/GB:.0f} GB, method {a.method}")
         rc, dest, sent_files = copy_repo(entry, m, files, budget, a.method, bool(a.pilot))
@@ -226,6 +296,12 @@ def main():
         state["ledger"].append([time.time(), delta])
         state["lifetime_bytes"] = state.get("lifetime_bytes", 0) + delta
         m["bytes_done"] = after
+        if not a.pilot:
+            previous = m["report"].get("actual")
+            refresh_report(m, dest, files)
+            current = m["report"].get("actual")
+            if previous is not None and current is not None and current > previous:
+                m["transferred_at"] = time.time()
         budget -= delta
         log(f"{entry['repo']}: rclone exit {rc}, +{delta/GB:.1f} GB, {after/GB:.1f} GB on Drive")
         save_state(state)
@@ -237,12 +313,19 @@ def main():
             if not bad and after >= want - tolerance:
                 if not a.pilot:
                     m["status"] = "verified"
+                    # The copier may have verified hashes via its existing fallback.
+                    count = sum(1 for f in sent_files if f["sha256"])
+                    if count and m["report"]["result"] == "checksum unavailable":
+                        m["report"]["checked_at"] = time.time()
+                        m["report"]["result"] = f"matched ({count} SHA-256)"
                 log(f"{entry['repo']}: SHA-256 OK for {sum(1 for f in sent_files if f['sha256'])} files")
             elif bad:
                 log(f"{entry['repo']}: SHA-256 mismatch {bad[:5]}; deleting those for re-copy")
                 for path in bad:
                     rclone(["deletefile", f"{dest}/{path}"])
                 m["status"] = "in_progress"
+                if not a.pilot:
+                    refresh_report(m, dest, files)
                 note = f"❌ SHA-256 mismatch on {entry['repo']} ({len(bad)} file(s) deleted for re-copy)."
                 save_state(state)
                 if not a.pilot:
@@ -268,7 +351,7 @@ def main():
         return 1
     else:
         if all(state["models"].get(e["repo"], {}).get("status") == "verified" for e in queue):
-            note = "✅ All models copied and verified."
+            note = "Copier finished. See each model’s dated comparison for archive checks."
     if a.dry_run:  # never write state: a dry run may overlap a real run (install.sh runs one)
         return 0
     save_state(state)
